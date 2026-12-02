@@ -19,7 +19,6 @@
     "db:logs": "docker compose logs -f postgres",
     "dev:up": "docker compose up --build",
     "seed:demo": "pnpm --filter @abarrotes/api seed:demo"
-  }
   },
   "devDependencies": {
     "prettier": "^3.4.2",
