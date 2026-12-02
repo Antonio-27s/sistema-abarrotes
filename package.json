@@ -17,7 +17,8 @@
     "db:reset": "sh infrastructure/scripts/db-reset.sh",
     "db:test": "sh infrastructure/scripts/db-test.sh",
     "db:logs": "docker compose logs -f postgres",
-    "dev:up": "docker compose up --build"
+    "dev:up": "docker compose up --build",
+    "seed:demo": "tsx prisma/seed-demo.ts"
   },
   "devDependencies": {
     "prettier": "^3.4.2",
