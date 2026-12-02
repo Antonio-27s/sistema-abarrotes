@@ -1,0 +1,14 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["multiSchema"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  schemas  = ["configuracion", "seguridad", "maestros", "inventario", "compras", "ventas", "reportes"]
+}
+
+// El modelo completo se obtiene por introspección después de aplicar la migración SQL:
+// pnpm --filter @abarrotes/api exec prisma db pull
+// Las funciones y procedimientos permanecen versionados como SQL porque Prisma no los representa.

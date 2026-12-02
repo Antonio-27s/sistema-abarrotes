@@ -1,0 +1,14 @@
+name: SQL integration
+on:
+  push:
+    paths: ['database/**','docker-compose.test.yml','infrastructure/scripts/test-sql.sh']
+  pull_request:
+    paths: ['database/**','docker-compose.test.yml','infrastructure/scripts/test-sql.sh']
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PostgreSQL migrations and SQL tests
+        run: sh infrastructure/scripts/db-test.sh
