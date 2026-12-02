@@ -718,8 +718,16 @@ BEGIN
    SELECT p.tipo_documento_codigo,p.numero_documento,p.razon_social INTO v_cliente_doc FROM maestros.cliente c JOIN maestros.persona p ON p.id=c.persona_id WHERE c.id=v_cliente;
    IF NOT FOUND OR v_cliente_doc.tipo_documento_codigo<>'6' OR NOT maestros.fn_validar_ruc(v_cliente_doc.numero_documento) THEN RAISE EXCEPTION 'Factura requiere cliente con RUC válido'; END IF;
  END IF;
- -- Bloqueo determinista de existencias.
- PERFORM e.producto_id FROM inventario.existencia e JOIN (SELECT DISTINCT (x->>'producto_id')::bigint id FROM jsonb_array_elements(p_detalles) x) d ON d.id=e.producto_id WHERE e.almacen_id=v_almacen ORDER BY e.producto_id FOR UPDATE;
+ -- Bloqueo determinista de existencias. PostgreSQL no permite FOR UPDATE con DISTINCT.
+ PERFORM e.producto_id
+ FROM inventario.existencia e
+ WHERE e.almacen_id=v_almacen
+   AND e.producto_id IN (
+     SELECT (x->>'producto_id')::bigint
+     FROM jsonb_array_elements(p_detalles) x
+   )
+ ORDER BY e.producto_id
+ FOR UPDATE;
  INSERT INTO ventas.venta(sucursal_id,almacen_id,turno_caja_id,cliente_id,moneda_codigo,estado,usuario_id,request_id)
  VALUES(v_sucursal,v_almacen,v_turno,v_cliente,'PEN','BORRADOR',p_usuario_id,p_request_id) RETURNING id,uuid INTO v_venta_id,venta_uuid;
  FOR v_det IN SELECT * FROM jsonb_array_elements(p_detalles) LOOP
