@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma generate",
     "admin:create": "ts-node src/scripts/create-admin.ts",
-    "setup:initial": "ts-node src/scripts/setup-initial.ts"
+    "setup:initial": "ts-node src/scripts/setup-initial.ts",
+    "seed:demo": "ts-node src/scripts/seed-demo.ts"
   },
   "dependencies": {
     "@abarrotes/contracts": "workspace:*",
