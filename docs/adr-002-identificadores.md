@@ -9,4 +9,4 @@ Aceptada.
 - Identificador público: UUID.
 - Catálogos oficiales estables: código string como PK.
 
-Las APIs no expondrán IDs secuenciales salvo en referencias internas autenticadas estrictamente necesarias.
+Las APIs no exponen IDs secuenciales salvo en referencias internas autenticadas estrictamente necesarias. Ventas y transferencias utilizan UUID público; los catálogos oficiales conservan códigos string. Los valores `bigint` provenientes de PostgreSQL se normalizan antes de incorporarse a JWT o respuestas JSON.
