@@ -9,10 +9,16 @@ export class GlobalExceptionFilter implements ExceptionFilter {
     const request = host.switchToHttp().getRequest<Request>();
     const status = error instanceof HttpException ? error.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
     const body = error instanceof HttpException ? error.getResponse() : null;
-    const message = typeof body === 'object' && body && 'message' in body ? (body as { message: unknown }).message : 'Error interno';
+    const message =
+      typeof body === 'object' && body && 'message' in body
+        ? (body as { message: unknown }).message
+        : 'Error interno';
     response.status(status).json({
       error: { code: status === 500 ? 'INTERNAL_ERROR' : 'REQUEST_ERROR', message },
-      meta: { requestId: request.header('x-request-id') ?? randomUUID(), timestamp: new Date().toISOString() },
+      meta: {
+        requestId: request.header('x-request-id') ?? randomUUID(),
+        timestamp: new Date().toISOString(),
+      },
     });
   }
 }

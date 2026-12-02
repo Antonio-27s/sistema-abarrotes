@@ -8,7 +8,12 @@ import { AppModule } from './app.module';
 import { GlobalExceptionFilter } from './shared/infrastructure/filters/global-exception.filter';
 
 async function bootstrap(): Promise<void> {
-  Object.defineProperty(BigInt.prototype, 'toJSON', { value() { return this.toString(); }, configurable: true });
+  Object.defineProperty(BigInt.prototype, 'toJSON', {
+    value() {
+      return this.toString();
+    },
+    configurable: true,
+  });
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
   const config = app.get(ConfigService);
   app.useLogger(app.get(Logger));

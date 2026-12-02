@@ -1,3 +1,12 @@
-export interface ApiMeta { requestId: string; timestamp?: string }
-export interface ApiResponse<T> { data: T; meta: ApiMeta }
-export interface ApiError { error: { code: string; message: string | string[]; details?: unknown }; meta: ApiMeta }
+export interface ApiMeta {
+  requestId: string;
+  timestamp?: string;
+}
+export interface ApiResponse<T> {
+  data: T;
+  meta: ApiMeta;
+}
+export interface ApiError {
+  error: { code: string; message: string | string[]; details?: unknown };
+  meta: ApiMeta;
+}

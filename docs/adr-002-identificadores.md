@@ -1,9 +1,11 @@
 # ADR-002: Identificadores
 
 ## Estado
+
 Aceptada.
 
 ## Decisión
+
 - PK interna: `bigint generated always as identity`.
 - Código de negocio: string con restricción única.
 - Identificador público: UUID.

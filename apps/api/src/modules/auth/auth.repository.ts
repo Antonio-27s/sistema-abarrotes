@@ -1,7 +1,7 @@
-import { Injectable } from "@nestjs/common";
-import { Prisma } from "@prisma/client";
-import { PrismaService } from "../../shared/infrastructure/database/prisma.service";
-import type { AuthenticatedUser } from "./auth.types";
+import { Injectable } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { PrismaService } from '../../shared/infrastructure/database/prisma.service';
+import type { AuthenticatedUser } from './auth.types';
 export interface AuthUserRow extends AuthenticatedUser {
   password_hash: string;
   bloqueado_hasta: Date | null;
@@ -39,21 +39,13 @@ export class AuthRepository {
     return this.db
       .$executeRaw`UPDATE seguridad.sesion SET revocado_en=clock_timestamp() WHERE token_hash=${hash} AND revocado_en IS NULL`;
   }
-  createSession(
-    userId: number,
-    hash: string,
-    ip: string | null,
-    userAgent: string | null,
-    days: number,
-  ) {
+  createSession(userId: number, hash: string, ip: string | null, userAgent: string | null, days: number) {
     return this.db.$executeRaw(
       Prisma.sql`INSERT INTO seguridad.sesion(usuario_id,token_hash,ip,user_agent,expira_en) VALUES(${userId},${hash},${ip}::inet,${userAgent},clock_timestamp()+(${days} || ' days')::interval)`,
     );
   }
   async profile(userId: number) {
-    const rows = await this.db.$queryRaw<
-      Array<AuthenticatedUser & { roles: string[]; branches: unknown[] }>
-    >(
+    const rows = await this.db.$queryRaw<Array<AuthenticatedUser & { roles: string[]; branches: unknown[] }>>(
       Prisma.sql`SELECT u.id,u.uuid::text,u.username::text,u.nombre AS name,COALESCE(array_agg(DISTINCT r.codigo) FILTER(WHERE r.codigo IS NOT NULL),'{}') AS roles,COALESCE(jsonb_agg(DISTINCT jsonb_build_object('id',s.id,'code',s.codigo,'name',s.nombre)) FILTER(WHERE s.id IS NOT NULL),'[]') AS branches FROM seguridad.usuario u LEFT JOIN seguridad.usuario_rol ur ON ur.usuario_id=u.id LEFT JOIN seguridad.rol r ON r.id=ur.rol_id LEFT JOIN configuracion.sucursal s ON s.id=ur.sucursal_id AND s.activo WHERE u.id=${userId}::bigint AND u.activo GROUP BY u.id`,
     );
     return rows[0];
