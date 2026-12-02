@@ -92,6 +92,20 @@ pnpm --filter @abarrotes/api setup:initial \
 
 El comando crea empresa, sucursal principal y administrador. El RUC debe tener 11 dígitos, un prefijo aceptado (`10`, `15`, `17` o `20`) y dígito verificador válido.
 
+## Datos de demostración
+
+Con la API en ejecución (`pnpm dev`) y después de `setup:initial`, se puede poblar un escenario funcional para revisar frontend y backend:
+
+```bash
+pnpm seed:demo 'UnaClaveSegura123!'
+# Usuario distinto de admin o API remota:
+pnpm --filter @abarrotes/api seed:demo 'UnaClaveSegura123!' miusuario http://127.0.0.1:3001/api/v1
+```
+
+El seeder crea o reutiliza categorías, marcas, ocho productos, presentaciones, lista de precios predeterminada, dos almacenes, un proveedor, una compra con lotes, una caja con turno abierto, dos clientes y una venta de ejemplo. También configura las series `F001`, `B001` y `NV01`, necesarias para emitir comprobantes.
+
+La compra y la venta usan claves de idempotencia fijas, por lo que volver a ejecutar el comando no duplica esos documentos. Los productos, clientes y demás catálogos se buscan por sus códigos antes de crearse. El comando está pensado solo para desarrollo y queda bloqueado con `NODE_ENV=production` salvo que se defina `SEED_DEMO_ALLOW=1`.
+
 ## Validación
 
 ```bash
