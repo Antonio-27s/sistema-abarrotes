@@ -7,13 +7,13 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
       TZ: America/Lima
     ports:
-      - "5432:5432"
+      - '5432:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database:/database:ro
       - ./database/init/00-run-migrations.sh:/docker-entrypoint-initdb.d/00-run-migrations.sh:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-abarrotes} -d ${POSTGRES_DB:-abarrotes}"]
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-abarrotes} -d ${POSTGRES_DB:-abarrotes}']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -21,9 +21,9 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - '6379:6379'
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ['CMD', 'redis-cli', 'ping']
       interval: 5s
       timeout: 3s
       retries: 10
@@ -40,7 +40,7 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000}
       REDIS_URL: redis://redis:6379
     ports:
-      - "3001:3001"
+      - '3001:3001'
     depends_on:
       postgres:
         condition: service_healthy
@@ -55,7 +55,7 @@ services:
       API_URL: http://api:3001
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001/api/v1}
     ports:
-      - "3000:3000"
+      - '3000:3000'
     depends_on:
       - api
 

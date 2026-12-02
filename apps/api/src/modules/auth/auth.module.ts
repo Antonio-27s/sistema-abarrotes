@@ -7,5 +7,10 @@ import { PermissionsGuard } from '../seguridad/guards/permissions.guard';
 import { AuthRepository } from './auth.repository';
 
 @Global()
-@Module({ imports:[JwtModule.register({})], controllers:[AuthController], providers:[AuthService,AuthRepository,AccessTokenGuard,PermissionsGuard], exports:[AuthService,AccessTokenGuard,PermissionsGuard] })
+@Module({
+  imports: [JwtModule.register({})],
+  controllers: [AuthController],
+  providers: [AuthService, AuthRepository, AccessTokenGuard, PermissionsGuard],
+  exports: [AuthService, AccessTokenGuard, PermissionsGuard],
+})
 export class AuthModule {}

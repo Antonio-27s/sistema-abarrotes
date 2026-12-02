@@ -22,7 +22,12 @@ import { TransfersModule } from './modules/transferencias/transfers.module';
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnvironment }),
-    LoggerModule.forRoot({ pinoHttp: { level: process.env.NODE_ENV === 'production' ? 'info' : 'debug', redact: ['req.headers.authorization', 'req.headers.cookie'] } }),
+    LoggerModule.forRoot({
+      pinoHttp: {
+        level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
+        redact: ['req.headers.authorization', 'req.headers.cookie'],
+      },
+    }),
     DatabaseModule,
     AuthModule,
     ConfigurationModule,

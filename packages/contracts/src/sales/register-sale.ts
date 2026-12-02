@@ -14,7 +14,10 @@ const paymentSchema = z.object({
   amount: z.coerce.number().positive(),
   reference: z.string().max(100).optional(),
   financialInstitution: z.string().max(100).optional(),
-  lastFourDigits: z.string().regex(/^\d{4}$/).optional(),
+  lastFourDigits: z
+    .string()
+    .regex(/^\d{4}$/)
+    .optional(),
 });
 
 export const registerSaleSchema = z.object({
@@ -29,4 +32,7 @@ export const registerSaleSchema = z.object({
   payments: z.array(paymentSchema).default([]),
 });
 export type RegisterSaleInput = z.infer<typeof registerSaleSchema>;
-export interface RegisteredSale { id: string; voucherNumber: string }
+export interface RegisteredSale {
+  id: string;
+  voucherNumber: string;
+}
