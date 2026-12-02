@@ -2,10 +2,18 @@
 set -eu
 
 export PGPASSWORD="${POSTGRES_PASSWORD}"
-DATABASE_URL="postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@127.0.0.1:5432/${POSTGRES_DB}"
 
+# Durante la inicialización PostgreSQL ya acepta conexiones por el socket
+# Unix, aunque el listener TCP todavía puede no estar disponible.
 for migration in /database/migrations/*.sql; do
   [ -f "$migration" ] || continue
+
   echo "Aplicando migración: $migration"
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$migration"
+
+  psql \
+    -h /run/postgresql \
+    -U "${POSTGRES_USER}" \
+    -d "${POSTGRES_DB}" \
+    -v ON_ERROR_STOP=1 \
+    -f "$migration"
 done
