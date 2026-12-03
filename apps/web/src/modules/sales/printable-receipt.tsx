@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 type Detail = {
   issuedAt: string;
   status: string;
@@ -38,7 +38,7 @@ export function PrintableReceipt({ id }: { id: string }) {
   useEffect(() => {
     apiFetch<{ data: Detail }>(`/sales/${id}`)
       .then((x) => setSale(x.data))
-      .catch((e) => setError(e instanceof Error ? e.message : 'Error'));
+      .catch((e) => setError(reportError(e, 'PrintableReceipt')));
   }, [id]);
   if (error)
     return (

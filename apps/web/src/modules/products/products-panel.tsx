@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 type Item = {
   id: string;
   sku: string;
@@ -60,7 +60,7 @@ export function ProductsPanel() {
       setItems(p.data);
       setCatalogs(c.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'ProductsPanel'));
     }
   }, [q]);
   useEffect(() => {
@@ -87,7 +87,7 @@ export function ProductsPanel() {
       setNotice('Producto guardado');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'ProductsPanel'));
     }
   }
   const set = (key: keyof Item, value: unknown) => setEditing((x) => ({ ...x, [key]: value }));

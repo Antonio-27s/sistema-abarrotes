@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Register = {
   id: string;
@@ -44,7 +44,7 @@ export function CashPanel() {
       const active = r.data.find((x) => x.openShiftId);
       setSelected((x) => (x ? (r.data.find((y) => y.id === x.id) ?? active ?? null) : (active ?? null)));
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'CashPanel'));
     }
   }, [branch]);
   useEffect(() => {
@@ -95,7 +95,7 @@ export function CashPanel() {
       setNotice('Operación registrada');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'CashPanel'));
     }
   }
   async function createRegister() {
@@ -111,7 +111,7 @@ export function CashPanel() {
       });
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'CashPanel'));
     }
   }
   return (

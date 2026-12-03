@@ -261,7 +261,19 @@ Ambos deben responder HTTP 200 con estado `ok` y base de datos `up`. Después:
 3. Revisar panel, productos, inventario, compras, caja y POS.
 4. Si se cargaron datos demo, comprobar la compra, el turno y la venta generados.
 
-## 8. Diagnóstico sin repetir pasos
+## 8. Trazabilidad de errores
+
+El manejo de errores usa el mismo `requestId` en frontend, API y logs:
+
+- **Frontend:** muestra el mensaje devuelto por la API. En errores de servidor o conexión también muestra la referencia cuando está disponible.
+- **Consola del navegador:** los fallos HTTP y de red se registran con prefijo `[api-client]`, incluyendo método, ruta, estado, código, `requestId` y detalles de validación. Los errores de componentes usan el nombre del componente como contexto.
+- **Logs de la API:** cada fallo registra `MÉTODO ruta -> estado código requestId mensaje`. Los errores 5xx incluyen stack trace en el servidor.
+- **Respuestas no JSON:** el cliente informa el estado HTTP, la ruta y un fragmento de la respuesta en lugar de lanzar `Unexpected token ... is not valid JSON`.
+- **Errores de renderizado:** `error.tsx` y `global-error.tsx` muestran una pantalla de recuperación y registran el error en consola.
+
+Para investigar un error 500 en producción, copiar el `requestId` mostrado por el frontend y buscarlo en los logs de Render. La respuesta pública no expone el stack ni credenciales; en desarrollo, el mensaje interno sí incluye más detalle.
+
+## 9. Diagnóstico sin repetir pasos
 
 | Síntoma                                           | Lugar de corrección            | Causa habitual                                                           |
 | ------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------ |
@@ -273,7 +285,7 @@ Ambos deben responder HTTP 200 con estado `ok` y base de datos `up`. Después:
 | `FOR UPDATE is not allowed with DISTINCT`         | Base de datos                  | Falta aplicar la migración `0014`.                                       |
 | `TS2347` o `TS2339` en scripts Prisma             | PC local                       | Ejecutar `pnpm --filter @abarrotes/api exec prisma generate`.            |
 
-## 9. Estado pendiente de confirmación
+## 10. Estado pendiente de confirmación
 
 - Ejecutar el seeder con la URL correcta, sin `.com.com` ni `https://https://`, y confirmar el mensaje `Seed demo completado`.
 - Verificar el login completo desde el dominio definitivo de Vercel.

@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Row = Record<string, string | number | null>;
 type Data = {
@@ -39,7 +39,7 @@ export function ReportsDashboard() {
       const r = await apiFetch<{ data: Data }>(`/reports/dashboard?${p}`);
       setData(r.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'ReportsDashboard'));
     }
   }, [branch, from, to]);
   useEffect(() => {

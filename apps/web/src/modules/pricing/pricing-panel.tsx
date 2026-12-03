@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Product = { id: string; sku: string; nombre: string; precioVenta: number };
 type Presentation = {
@@ -50,40 +50,49 @@ export function PricingPanel() {
     setLists(l.data);
   }, [branch]);
   useEffect(() => {
-    load().catch((e) => setNotice(e.message));
+    load().catch((e) => setNotice(reportError(e, 'PricingPanel')));
   }, [load]);
   useEffect(() => {
-    if (selectedProduct)
-      apiFetch<{ data: Presentation[] }>(`/pricing/products/${selectedProduct}/presentations`).then((x) =>
-        setPresentations(x.data),
-      );
-    else setPresentations([]);
+    if (selectedProduct) {
+      apiFetch<{ data: Presentation[] }>(`/pricing/products/${selectedProduct}/presentations`)
+        .then((x) => setPresentations(x.data))
+        .catch((e) => setNotice(reportError(e, 'PricingPanel.presentations')));
+    } else setPresentations([]);
   }, [selectedProduct]);
   async function openList(x: PriceList) {
-    setSelectedList(x);
-    const r = await apiFetch<{ data: PriceItem[] }>(`/pricing/lists/${x.id}/items`);
-    setListItems(r.data);
+    try {
+      setSelectedList(x);
+      const r = await apiFetch<{ data: PriceItem[] }>(`/pricing/lists/${x.id}/items`);
+      setListItems(r.data);
+    } catch (e) {
+      setNotice(reportError(e, 'PricingPanel.openList'));
+    }
   }
   async function savePresentation(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
-    await apiFetch('/pricing/presentations', {
-      method: 'POST',
-      body: JSON.stringify({
-        productId: Number(selectedProduct),
-        code: d.get('code'),
-        name: d.get('name'),
-        barcode: d.get('barcode') || undefined,
-        unitCode: d.get('unitCode'),
-        conversionFactor: Number(d.get('factor')),
-        salePrice: Number(d.get('price')),
-      }),
-    });
-    setPresentationOpen(false);
-    setSelectedProduct((x) => x);
-    const r = await apiFetch<{ data: Presentation[] }>(`/pricing/products/${selectedProduct}/presentations`);
-    setPresentations(r.data);
-    setNotice('Presentación guardada');
+    try {
+      await apiFetch('/pricing/presentations', {
+        method: 'POST',
+        body: JSON.stringify({
+          productId: Number(selectedProduct),
+          code: d.get('code'),
+          name: d.get('name'),
+          barcode: d.get('barcode') || undefined,
+          unitCode: d.get('unitCode'),
+          conversionFactor: Number(d.get('factor')),
+          salePrice: Number(d.get('price')),
+        }),
+      });
+      setPresentationOpen(false);
+      const r = await apiFetch<{ data: Presentation[] }>(
+        `/pricing/products/${selectedProduct}/presentations`,
+      );
+      setPresentations(r.data);
+      setNotice('Presentación guardada');
+    } catch (e) {
+      setNotice(reportError(e, 'PricingPanel.savePresentation'));
+    }
   }
   async function createList() {
     if (!branch) return;
@@ -91,32 +100,40 @@ export function PricingPanel() {
     if (!name) return;
     const code = prompt('Código', 'MAYORISTA');
     if (!code) return;
-    await apiFetch('/pricing/lists', {
-      method: 'POST',
-      body: JSON.stringify({ branchId: Number(branch.id), code, name, isDefault: false, items: [] }),
-    });
-    await load();
+    try {
+      await apiFetch('/pricing/lists', {
+        method: 'POST',
+        body: JSON.stringify({ branchId: Number(branch.id), code, name, isDefault: false, items: [] }),
+      });
+      await load();
+    } catch (e) {
+      setNotice(reportError(e, 'PricingPanel.createList'));
+    }
   }
   async function saveList() {
     if (!selectedList || !branch) return;
-    await apiFetch('/pricing/lists', {
-      method: 'POST',
-      body: JSON.stringify({
-        id: Number(selectedList.id),
-        branchId: Number(branch.id),
-        code: selectedList.code,
-        name: selectedList.name,
-        isDefault: selectedList.isDefault,
-        active: selectedList.active,
-        items: listItems.map((x) => ({
-          productId: Number(x.productId),
-          presentationId: x.presentationId ? Number(x.presentationId) : null,
-          price: Number(x.price),
-        })),
-      }),
-    });
-    setNotice('Lista de precios guardada');
-    await load();
+    try {
+      await apiFetch('/pricing/lists', {
+        method: 'POST',
+        body: JSON.stringify({
+          id: Number(selectedList.id),
+          branchId: Number(branch.id),
+          code: selectedList.code,
+          name: selectedList.name,
+          isDefault: selectedList.isDefault,
+          active: selectedList.active,
+          items: listItems.map((x) => ({
+            productId: Number(x.productId),
+            presentationId: x.presentationId ? Number(x.presentationId) : null,
+            price: Number(x.price),
+          })),
+        }),
+      });
+      setNotice('Lista de precios guardada');
+      await load();
+    } catch (e) {
+      setNotice(reportError(e, 'PricingPanel.saveList'));
+    }
   }
   async function addPrice() {
     const productId = prompt(
@@ -128,24 +145,28 @@ export function PricingPanel() {
     if (!productId) return;
     const p = products.find((x) => String(x.id) === productId);
     if (!p) return setNotice('Producto inexistente');
-    const result = await apiFetch<{ data: Presentation[] }>(`/pricing/products/${p.id}/presentations`);
-    const presentationId = result.data.length
-      ? prompt(
-          `Presentación opcional (vacío = unidad base):\n${result.data.map((x) => `${x.id}: ${x.name}`).join('\n')}`,
-        )
-      : '';
-    const presentation = result.data.find((x) => String(x.id) === presentationId);
-    setListItems((x) => [
-      ...x,
-      {
-        productId: String(p.id),
-        sku: p.sku,
-        product: p.nombre,
-        presentationId: presentation ? String(presentation.id) : undefined,
-        presentation: presentation?.name,
-        price: Number(presentation?.salePrice ?? p.precioVenta),
-      },
-    ]);
+    try {
+      const result = await apiFetch<{ data: Presentation[] }>(`/pricing/products/${p.id}/presentations`);
+      const presentationId = result.data.length
+        ? prompt(
+            `Presentación opcional (vacío = unidad base):\n${result.data.map((x) => `${x.id}: ${x.name}`).join('\n')}`,
+          )
+        : '';
+      const presentation = result.data.find((x) => String(x.id) === presentationId);
+      setListItems((x) => [
+        ...x,
+        {
+          productId: String(p.id),
+          sku: p.sku,
+          product: p.nombre,
+          presentationId: presentation ? String(presentation.id) : undefined,
+          presentation: presentation?.name,
+          price: Number(presentation?.salePrice ?? p.precioVenta),
+        },
+      ]);
+    } catch (e) {
+      setNotice(reportError(e, 'PricingPanel.addPrice'));
+    }
   }
   return (
     <div className="page">

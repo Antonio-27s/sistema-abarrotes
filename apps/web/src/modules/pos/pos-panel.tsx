@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Product = {
   id: string;
@@ -61,7 +61,7 @@ export function PosPanel() {
         const s = data.series.find((x) => x.voucherType === '03');
         setSeries(s?.series ?? '');
       })
-      .catch((e) => setNotice(e instanceof Error ? e.message : 'Error'));
+      .catch((e) => setNotice(reportError(e, 'PosPanel')));
   }, [branch]);
   const search = useCallback(
     async (q: string) => {
@@ -79,7 +79,7 @@ export function PosPanel() {
           setProducts([]);
         } else setProducts(r.data);
       } catch (e) {
-        setNotice(e instanceof Error ? e.message : 'Error');
+        setNotice(reportError(e, 'PosPanel'));
       }
     },
     [priceList],
@@ -95,9 +95,9 @@ export function PosPanel() {
     }
     const t = setTimeout(
       () =>
-        apiFetch<{ data: Customer[] }>(`/customers?q=${encodeURIComponent(customerQuery)}`).then((x) =>
-          setCustomers(x.data),
-        ),
+        apiFetch<{ data: Customer[] }>(`/customers?q=${encodeURIComponent(customerQuery)}`)
+          .then((x) => setCustomers(x.data))
+          .catch((e) => setNotice(reportError(e, 'PosPanel.customers'))),
       250,
     );
     return () => clearTimeout(t);
@@ -106,7 +106,7 @@ export function PosPanel() {
     if (!presentations[p.id]) {
       apiFetch<{ data: Presentation[] }>(`/pricing/products/${p.id}/presentations?priceListId=${priceList}`)
         .then((r) => setPresentations((x) => ({ ...x, [p.id]: r.data })))
-        .catch(() => undefined);
+        .catch((e) => setNotice(reportError(e, 'PosPanel.presentations')));
     }
     setCart((xs) => {
       const found = xs.find((x) => x.id === p.id && !x.presentationId);
@@ -208,7 +208,7 @@ export function PosPanel() {
       setQuery('');
       searchRef.current?.focus();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'PosPanel'));
     } finally {
       setBusy(false);
     }

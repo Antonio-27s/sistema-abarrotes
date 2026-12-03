@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Lot = {
   warehouseId: string;
@@ -38,7 +38,7 @@ export function LotsPanel() {
       setItems(l.data);
       setWarehouses(w.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'LotsPanel'));
     }
   }, [branch, warehouse, status, q]);
   useEffect(() => {
@@ -64,7 +64,7 @@ export function LotsPanel() {
       setNotice('Merma registrada en kardex');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'LotsPanel'));
     }
   }
   const expired = items.filter((x) => x.status === 'VENCIDO').length;

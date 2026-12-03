@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 type Permission = { id: string; codigo: string; modulo: string; accion: string; descripcion: string };
 type Role = { id: string; codigo: string; nombre: string; activo: boolean; permisos: Permission[] };
 export function RolesPanel() {
@@ -19,7 +19,7 @@ export function RolesPanel() {
       setRoles(r.data);
       setPermissions(p.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'RolesPanel'));
     }
   }, []);
   useEffect(() => {
@@ -56,7 +56,7 @@ export function RolesPanel() {
       setNotice('Rol guardado correctamente');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'RolesPanel'));
     } finally {
       setBusy(false);
     }

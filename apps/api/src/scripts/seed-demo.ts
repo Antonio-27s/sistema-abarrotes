@@ -242,10 +242,28 @@ async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
   }
 
   const text = await response.text();
-  const payload = text ? JSON.parse(text) : null;
+  let payload: {
+    data?: unknown;
+    message?: string | string[];
+    error?: { message?: string | string[]; code?: string };
+    meta?: { requestId?: string };
+  } | null = null;
+  if (text) {
+    try {
+      payload = JSON.parse(text);
+    } catch {
+      const detail = text.replace(/\s+/g, ' ').trim().slice(0, 240);
+      throw new Error(
+        `${method} ${path}: la API respondió HTTP ${response.status} con un formato no JSON${detail ? `: ${detail}` : ''}`,
+      );
+    }
+  }
   if (!response.ok) {
     const message = payload?.error?.message ?? payload?.message ?? response.statusText;
-    throw new Error(`${method} ${path}: ${Array.isArray(message) ? message.join(', ') : message}`);
+    const requestId = payload?.meta?.requestId;
+    throw new Error(
+      `${method} ${path}: HTTP ${response.status} ${Array.isArray(message) ? message.join(', ') : message}${requestId ? ` (requestId: ${requestId})` : ''}`,
+    );
   }
   return (payload?.data ?? payload) as T;
 }
@@ -626,7 +644,7 @@ async function main() {
 
 main()
   .catch((error) => {
-    console.error(error instanceof Error ? error.message : error);
+    console.error(error instanceof Error ? (error.stack ?? error.message) : error);
     process.exitCode = 1;
   })
   .finally(async () => {

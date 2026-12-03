@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { apiBlob, apiFetch } from '../../lib/api-client';
+import { apiBlob, apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 import { ReturnDialog } from './return-dialog';
 type Sale = {
@@ -59,7 +59,7 @@ export function SalesHistoryPanel() {
       const r = await apiFetch<{ data: Sale[] }>(`/sales?${p}`);
       setItems(r.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'SalesHistoryPanel'));
     }
   }, [branch, from, to, query, status]);
   useEffect(() => {
@@ -71,7 +71,7 @@ export function SalesHistoryPanel() {
       const r = await apiFetch<{ data: Detail }>(`/sales/${id}`);
       setDetail(r.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'SalesHistoryPanel'));
     }
   }
   async function cancel() {
@@ -84,7 +84,7 @@ export function SalesHistoryPanel() {
       setNotice('Venta anulada');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'SalesHistoryPanel'));
     }
   }
   async function downloadPdf() {
@@ -98,7 +98,7 @@ export function SalesHistoryPanel() {
       link.click();
       URL.revokeObjectURL(url);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'SalesHistoryPanel'));
     }
   }
   const total = items.filter((x) => x.status === 'EMITIDA').reduce((a, x) => a + Number(x.total), 0);

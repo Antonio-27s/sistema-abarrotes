@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 type Supplier = {
   id: string;
   codigo: string;
@@ -40,7 +40,7 @@ export function SuppliersPanel() {
       const result = await apiFetch<{ data: Supplier[] }>(`/suppliers?q=${encodeURIComponent(q)}`);
       setItems(result.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'SuppliersPanel'));
     }
   }, [q]);
   useEffect(() => {
@@ -64,7 +64,7 @@ export function SuppliersPanel() {
       setNotice('Proveedor guardado');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'SuppliersPanel'));
     }
   }
   const set = (key: keyof Supplier, value: unknown) => setEditing((x) => ({ ...x, [key]: value }));
