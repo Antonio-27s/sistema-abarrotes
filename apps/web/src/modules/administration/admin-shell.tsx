@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useAuth } from '../auth/auth-context';
 import { mainNavigation, requiredPermission, roleLabel } from '../auth/access-control';
 import { NavIcon } from './nav-icon';
@@ -10,9 +10,41 @@ import { NavIcon } from './nav-icon';
 export function AdminShell({ children }: { children: ReactNode }) {
   const { user, branch, roles, can, setBranch, logout, loading } = useAuth();
   const path = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const visibleNavigation = mainNavigation.filter((item) => !item.permission || can(item.permission));
   const required = requiredPermission(path);
   const allowed = !required || can(required);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [path]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const onDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+    window.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onDesktop);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (window.matchMedia('(max-width: 900px)').matches) menuButtonRef.current?.focus();
+      window.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onDesktop);
+    };
+  }, [menuOpen]);
 
   if (loading) {
     return (
@@ -25,7 +57,16 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="admin-layout">
-      <aside className="sidebar">
+      <aside id="main-sidebar" className={menuOpen ? 'sidebar open' : 'sidebar'}>
+        <button
+          ref={closeButtonRef}
+          type="button"
+          className="sidebar-close"
+          aria-label="Cerrar menú de navegación"
+          onClick={() => setMenuOpen(false)}
+        >
+          ×
+        </button>
         <Link href="/dashboard" className="logo">
           <span className="logo-mark">AB</span>
           <span className="logo-text">
@@ -49,25 +90,49 @@ export function AdminShell({ children }: { children: ReactNode }) {
           <button onClick={logout}>Cerrar sesión</button>
         </div>
       </aside>
+      <button
+        type="button"
+        className={menuOpen ? 'nav-backdrop visible' : 'nav-backdrop'}
+        aria-label="Cerrar menú de navegación"
+        tabIndex={menuOpen ? 0 : -1}
+        onClick={() => setMenuOpen(false)}
+      />
       <div className="admin-main">
         <header className="topbar">
-          <div className="branch-switch">
-            <small>Sucursal activa</small>
-            <select
-              value={String(branch?.id ?? '')}
-              onChange={(e) => {
-                const found = user?.branches.find((x) => String(x.id) === e.target.value);
-                if (found) setBranch(found);
-              }}
+          <div className="topbar-leading">
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="menu-toggle"
+              aria-label={menuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
+              aria-controls="main-sidebar"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
             >
-              {user?.branches.map((x) => (
-                <option key={x.id} value={String(x.id)}>
-                  {x.name}
-                </option>
-              ))}
-            </select>
+              <span />
+              <span />
+              <span />
+            </button>
+            <div className="branch-switch">
+              <small>Sucursal activa</small>
+              <select
+                value={String(branch?.id ?? '')}
+                onChange={(e) => {
+                  const found = user?.branches.find((x) => String(x.id) === e.target.value);
+                  if (found) setBranch(found);
+                }}
+              >
+                {user?.branches.map((x) => (
+                  <option key={x.id} value={String(x.id)}>
+                    {x.name}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-          <span className="user-chip">{user?.username}</span>
+          <span className="user-chip" title={user?.username}>
+            {user?.username}
+          </span>
         </header>
         {allowed ? (
           children
