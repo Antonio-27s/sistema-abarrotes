@@ -30,7 +30,7 @@ type Detail = {
   }>;
 };
 export function CashPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
   const [registers, setRegisters] = useState<Register[]>([]);
   const [selected, setSelected] = useState<Register | null>(null);
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -122,9 +122,11 @@ export function CashPanel() {
           <h1>Caja y turnos</h1>
           <p>Apertura, movimientos, arqueo y cierre.</p>
         </div>
-        <button className="secondary" onClick={createRegister}>
-          Nueva caja
-        </button>
+        {can('CAJA.CONFIGURAR') && (
+          <button className="secondary" onClick={createRegister}>
+            Nueva caja
+          </button>
+        )}
       </div>
       {notice && <div className="notice">{notice}</div>}
       <div className="cash-layout">
@@ -155,9 +157,11 @@ export function CashPanel() {
             <div className="empty-state">
               <h2>{selected.name}</h2>
               <p>No existe un turno abierto.</p>
-              <button className="primary" onClick={() => setDialog('open')}>
-                Abrir caja
-              </button>
+              {can('CAJA.ABRIR') && (
+                <button className="primary" onClick={() => setDialog('open')}>
+                  Abrir caja
+                </button>
+              )}
             </div>
           ) : (
             <>
@@ -170,12 +174,16 @@ export function CashPanel() {
                   </p>
                 </div>
                 <div className="actions compact">
-                  <button className="secondary" onClick={() => setDialog('movement')}>
-                    Movimiento
-                  </button>
-                  <button className="primary" onClick={() => setDialog('close')}>
-                    Cerrar caja
-                  </button>
+                  {can('CAJA.MOVIMIENTO') && (
+                    <button className="secondary" onClick={() => setDialog('movement')}>
+                      Movimiento
+                    </button>
+                  )}
+                  {can('CAJA.CERRAR') && (
+                    <button className="primary" onClick={() => setDialog('close')}>
+                      Cerrar caja
+                    </button>
+                  )}
                 </div>
               </div>
               <section className="summary-grid">

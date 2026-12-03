@@ -13,6 +13,17 @@ describe('AuthService', () => {
     const service = new AuthService(repository as any, jwt as any, config as any);
     await expect(service.login('none', 'password')).rejects.toBeInstanceOf(UnauthorizedException);
   });
+  it('incluye roles y permisos por sucursal en el perfil', async () => {
+    const profile = { id: 1, uuid: 'u', username: 'admin', name: 'Admin', roles: [], branches: [] };
+    const access = [{ branchId: 2, roles: ['ADMIN'], permissions: ['VENTAS.CREAR'] }];
+    const repository = {
+      profile: jest.fn().mockResolvedValue(profile),
+      branchAccess: jest.fn().mockResolvedValue(access),
+    };
+    const service = new AuthService(repository as any, jwt as any, config as any);
+    await expect(service.getProfile(1)).resolves.toEqual({ ...profile, access });
+    expect(repository.branchAccess).toHaveBeenCalledWith(1);
+  });
   it('registra éxito y crea sesión', async () => {
     const user = {
       id: 1,

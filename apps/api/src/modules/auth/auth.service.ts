@@ -46,9 +46,12 @@ export class AuthService {
     if (token) await this.repository.revoke(this.hash(token));
   }
   async getProfile(id: number) {
-    const profile = await this.repository.profile(id);
+    const [profile, access] = await Promise.all([
+      this.repository.profile(id),
+      this.repository.branchAccess(id),
+    ]);
     if (!profile) throw new UnauthorizedException();
-    return profile;
+    return { ...profile, access };
   }
   async verifyAccessToken(token: string) {
     try {

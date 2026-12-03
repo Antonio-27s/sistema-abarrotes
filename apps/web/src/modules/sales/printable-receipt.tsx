@@ -82,7 +82,7 @@ export function PrintableReceipt({ id }: { id: string }) {
           <div>
             <b>Fecha</b>
             <span>{new Date(sale.issuedAt).toLocaleString('es-PE')}</span>
-            <small>Cajero: {sale.cashier}</small>
+            <small>Vendedor: {sale.cashier}</small>
             <small>Caja: {sale.cashRegister}</small>
           </div>
         </section>

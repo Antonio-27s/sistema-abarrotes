@@ -78,7 +78,10 @@ type Transit = {
 };
 const states = ['', 'BORRADOR', 'ENVIADA', 'RECIBIDA_PARCIAL', 'RECIBIDA', 'CANCELADA'];
 export function TransfersPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
+  const canCreate = can('TRANSFERENCIAS.CREAR');
+  const canReceive = can('TRANSFERENCIAS.RECIBIR');
+  const canCancel = can('TRANSFERENCIAS.CANCELAR');
   const [data, setData] = useState<T[]>([]),
     [transit, setTransit] = useState<Transit[]>([]),
     [showTransit, setShowTransit] = useState(false),
@@ -88,6 +91,7 @@ export function TransfersPanel() {
     [source, setSource] = useState(''),
     [target, setTarget] = useState(''),
     [expectedDate, setExpectedDate] = useState(''),
+    [observation, setObservation] = useState(''),
     [lines, setLines] = useState<{ productId: string; quantity: string }[]>([
       { productId: '', quantity: '1' },
     ]),
@@ -179,6 +183,7 @@ export function TransfersPanel() {
       sourceWarehouseId: Number(source),
       targetWarehouseId: Number(target),
       expectedDeliveryDate: expectedDate || undefined,
+      observation: observation.trim() || undefined,
       items: lines.map((x) => ({ productId: Number(x.productId), quantity: Number(x.quantity) })),
     };
     try {
@@ -197,6 +202,7 @@ export function TransfersPanel() {
         });
         setCreate(false);
         setLines([{ productId: '', quantity: '1' }]);
+        setObservation('');
         setNotice('Borrador creado');
         await load();
         if (r.data[0]?.uuid) await open(r.data[0].uuid);
@@ -228,6 +234,7 @@ export function TransfersPanel() {
     setSource(String(detail.sourceWarehouseId));
     setTarget(String(detail.targetWarehouseId));
     setExpectedDate(detail.expectedDeliveryDate?.slice(0, 10) ?? '');
+    setObservation(detail.observation ?? '');
     setLines(detail.items.map((x) => ({ productId: String(x.productId), quantity: String(x.requested) })));
     setEditing(detail.uuid);
     setDetail(null);
@@ -291,19 +298,22 @@ export function TransfersPanel() {
           <button className="secondary" onClick={openTransit}>
             Mercadería en tránsito
           </button>
-          <button
-            className="primary"
-            onClick={() => {
-              setEditing(null);
-              setSource('');
-              setTarget('');
-              setExpectedDate('');
-              setLines([{ productId: '', quantity: '1' }]);
-              setCreate(true);
-            }}
-          >
-            Nueva transferencia
-          </button>
+          {canCreate && (
+            <button
+              className="primary"
+              onClick={() => {
+                setEditing(null);
+                setSource('');
+                setTarget('');
+                setExpectedDate('');
+                setObservation('');
+                setLines([{ productId: '', quantity: '1' }]);
+                setCreate(true);
+              }}
+            >
+              Nueva transferencia
+            </button>
+          )}
         </div>
       </div>
       {notice && <div className="notice">{notice}</div>}
@@ -536,6 +546,16 @@ export function TransfersPanel() {
                   onChange={(e) => setExpectedDate(e.target.value)}
                 />
               </label>
+              <label className="span2">
+                Observación
+                <textarea
+                  rows={2}
+                  maxLength={300}
+                  value={observation}
+                  onChange={(e) => setObservation(e.target.value)}
+                  placeholder="Indicaciones para el despacho o la recepción"
+                />
+              </label>
             </div>
             <h3>Productos</h3>
             {lines.map((l, i) => (
@@ -651,7 +671,8 @@ export function TransfersPanel() {
                         <td>{Number(x.received)}</td>
                         <td>{Number(x.accepted)}</td>
                         <td>
-                          {['ENVIADA', 'RECIBIDA_PARCIAL'].includes(detail.status) &&
+                          {canReceive &&
+                          ['ENVIADA', 'RECIBIDA_PARCIAL'].includes(detail.status) &&
                           String(detail.targetBranchId) === String(branch?.id) ? (
                             <div className="receipt-input">
                               <input
@@ -682,7 +703,8 @@ export function TransfersPanel() {
                   </tbody>
                 </table>
               </div>
-              {['ENVIADA', 'RECIBIDA_PARCIAL'].includes(detail.status) &&
+              {canReceive &&
+                ['ENVIADA', 'RECIBIDA_PARCIAL'].includes(detail.status) &&
                 String(detail.targetBranchId) === String(branch?.id) && (
                   <>
                     <label>
@@ -733,17 +755,22 @@ export function TransfersPanel() {
               <button className="secondary" onClick={downloadPdf}>
                 Descargar PDF
               </button>
-              {detail.status === 'BORRADOR' && String(detail.sourceBranchId) === String(branch?.id) && (
-                <button className="secondary" onClick={editDraft}>
-                  Editar borrador
-                </button>
-              )}
-              {detail.status === 'BORRADOR' && String(detail.sourceBranchId) === String(branch?.id) && (
-                <button className="primary" onClick={() => action(detail.uuid, 'send')}>
-                  Despachar con FEFO
-                </button>
-              )}
-              {['BORRADOR', 'ENVIADA'].includes(detail.status) &&
+              {canCreate &&
+                detail.status === 'BORRADOR' &&
+                String(detail.sourceBranchId) === String(branch?.id) && (
+                  <button className="secondary" onClick={editDraft}>
+                    Editar borrador
+                  </button>
+                )}
+              {canCreate &&
+                detail.status === 'BORRADOR' &&
+                String(detail.sourceBranchId) === String(branch?.id) && (
+                  <button className="primary" onClick={() => action(detail.uuid, 'send')}>
+                    Despachar con FEFO
+                  </button>
+                )}
+              {canCancel &&
+                ['BORRADOR', 'ENVIADA'].includes(detail.status) &&
                 String(detail.sourceBranchId) === String(branch?.id) && (
                   <button className="danger-button" onClick={() => action(detail.uuid, 'cancel')}>
                     Cancelar documento

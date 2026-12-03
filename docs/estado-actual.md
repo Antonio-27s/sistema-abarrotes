@@ -64,7 +64,7 @@ La facturación electrónica y la integración con SUNAT están explícitamente 
 ## Persistencia validada
 
 - PostgreSQL 16.
-- Migraciones versionadas `0001`–`0013`.
+- Migraciones versionadas `0001`–`0015` (las `0014` y `0015` requieren `pnpm db:test` en un entorno con Docker).
 - Inicialización desde una base vacía aprobada en Docker.
 - Pruebas `database/tests/001_smoke.sql` y `002_database_contracts.sql` aprobadas.
 - Funciones, procedimientos, tablas, vistas y permisos contractuales presentes.
@@ -73,7 +73,7 @@ La facturación electrónica y la integración con SUNAT están explícitamente 
 
 Último resultado registrado:
 
-- API: 21 suites y 48 pruebas aprobadas.
+- API: 23 suites y 59 pruebas aprobadas.
 - Contracts: build aprobado.
 - NestJS: build aprobado.
 - Next.js: build aprobado.

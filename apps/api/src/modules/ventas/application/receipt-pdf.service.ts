@@ -77,7 +77,7 @@ export class ReceiptPdfService {
     }
     y -= 12;
     write(
-      `Cajero: ${text(sale.cashier)} · Caja: ${text(sale.cashRegister)} · Almacén: ${text(sale.warehouse)}`,
+      `Vendedor: ${text(sale.cashier)} · Caja: ${text(sale.cashRegister)} · Almacén: ${text(sale.warehouse)}`,
       42,
       8,
     );

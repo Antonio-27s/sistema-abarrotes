@@ -1,6 +1,7 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { apiFetch, reportError } from '../../lib/api-client';
+import { useAuth } from '../auth/auth-context';
 type Supplier = {
   id: string;
   codigo: string;
@@ -31,6 +32,7 @@ const empty = {
   activo: true,
 };
 export function SuppliersPanel() {
+  const { can } = useAuth();
   const [items, setItems] = useState<Supplier[]>([]);
   const [editing, setEditing] = useState<Partial<Supplier> | null>(null);
   const [q, setQ] = useState('');
@@ -51,8 +53,8 @@ export function SuppliersPanel() {
     e.preventDefault();
     if (!editing) return;
     try {
-      await apiFetch('/suppliers', {
-        method: 'POST',
+      await apiFetch(editing.id ? `/suppliers/${editing.id}` : '/suppliers', {
+        method: editing.id ? 'PUT' : 'POST',
         body: JSON.stringify({
           ...editing,
           id: editing.id ? Number(editing.id) : undefined,
@@ -76,9 +78,11 @@ export function SuppliersPanel() {
           <h1>Proveedores</h1>
           <p>Datos fiscales, contacto y condiciones de crédito.</p>
         </div>
-        <button className="primary" onClick={() => setEditing(empty)}>
-          Nuevo proveedor
-        </button>
+        {can('PROVEEDORES.CREAR') && (
+          <button className="primary" onClick={() => setEditing(empty)}>
+            Nuevo proveedor
+          </button>
+        )}
       </div>
       {notice && <div className="notice">{notice}</div>}
       <section className="panel">
@@ -123,9 +127,11 @@ export function SuppliersPanel() {
                     </span>
                   </td>
                   <td>
-                    <button className="link" onClick={() => setEditing(x)}>
-                      Editar
-                    </button>
+                    {can('PROVEEDORES.EDITAR') && (
+                      <button className="link" onClick={() => setEditing(x)}>
+                        Editar
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -218,6 +224,14 @@ export function SuppliersPanel() {
                   value={editing.diasCredito ?? 0}
                   onChange={(e) => set('diasCredito', e.target.valueAsNumber)}
                 />
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={editing.activo ?? true}
+                  onChange={(e) => set('activo', e.target.checked)}
+                />
+                Proveedor activo
               </label>
             </div>
             <div className="modal-actions">

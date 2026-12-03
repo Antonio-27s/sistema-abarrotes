@@ -41,7 +41,7 @@ La interfaz principal está disponible bajo `/dashboard`. El entorno de GitHub C
 - `apps/api`: API REST NestJS organizada por módulos y capas.
 - `packages/contracts`: esquemas Zod y tipos compartidos.
 - `packages/ui`: elementos visuales compartidos.
-- `database/migrations`: migraciones SQL versionadas `0001`–`0014`.
+- `database/migrations`: migraciones SQL versionadas `0001`–`0015`.
 - `database/tests`: pruebas smoke y contratos PostgreSQL.
 - `database/init`: inicialización automática del contenedor PostgreSQL.
 - `infrastructure/scripts`: reset, migraciones y pruebas SQL.
@@ -60,6 +60,8 @@ pnpm dev
 Abre el puerto privado `3000 · Aplicación web`. Next.js utiliza `/api/v1` y reenvía las solicitudes a NestJS dentro del Codespace.
 
 Documentación detallada: [`docs/codespaces.md`](docs/codespaces.md).
+
+La matriz de acceso por sucursal está en [`docs/rbac.md`](docs/rbac.md) y la revisión de campos de formularios en [`docs/auditoria-campos-formularios.md`](docs/auditoria-campos-formularios.md).
 
 ## Desarrollo local
 
@@ -126,10 +128,10 @@ pnpm --filter @abarrotes/web build
 Validación registrada del estado actual:
 
 - PostgreSQL 16: disponible y comprobado.
-- Migraciones `0001`–`0013`: ejecutadas desde una base limpia. La `0014` corrige el bloqueo de existencias en ventas y queda cubierta por la validación de `db:test` al ejecutarse en un entorno con Docker.
+- Migraciones `0001`–`0013`: ejecutadas desde una base limpia. La `0014` corrige el bloqueo de existencias en ventas y la `0015` consolida los roles Administrador, Almacenero y Vendedor. Ambas quedan cubiertas por la validación de `db:test` al ejecutarse en un entorno con Docker.
 - Pruebas SQL smoke y contratos: aprobadas.
 - Contracts y API: compilan.
-- API: 21 suites y 48 pruebas aprobadas.
+- API: 23 suites y 59 pruebas aprobadas.
 - Next.js: build de producción aprobado.
 
 Las pruebas funcionales de concurrencia y los escenarios integrales con volumen de datos siguen siendo trabajo pendiente; consulta [`docs/estado-actual.md`](docs/estado-actual.md).
