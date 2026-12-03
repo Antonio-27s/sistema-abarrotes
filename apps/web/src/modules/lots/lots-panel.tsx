@@ -18,7 +18,7 @@ type Lot = {
 };
 type Warehouse = { id: string; nombre: string };
 export function LotsPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
   const [items, setItems] = useState<Lot[]>([]);
   const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
   const [warehouse, setWarehouse] = useState('');
@@ -156,9 +156,11 @@ export function LotsPanel() {
                     </span>
                   </td>
                   <td>
-                    <button className="link" onClick={() => setWaste(x)}>
-                      Merma
-                    </button>
+                    {can('LOTES.MERMA') && (
+                      <button className="link" onClick={() => setWaste(x)}>
+                        Merma
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

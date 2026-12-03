@@ -3,15 +3,27 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { usePathname, useRouter } from 'next/navigation';
 import { apiFetch, clearSession, reportError } from '../../lib/api-client';
 type Branch = { id: string | number; code: string; name: string };
-type Profile = { id: string | number; username: string; name: string; roles: string[]; branches: Branch[] };
+type BranchAccess = { branchId: number; roles: string[]; permissions: string[] };
+type Profile = {
+  id: string | number;
+  username: string;
+  name: string;
+  roles: string[];
+  branches: Branch[];
+  access: BranchAccess[];
+};
 type Context = {
   user: Profile | null;
   branch: Branch | null;
+  roles: string[];
+  permissions: string[];
+  can: (...required: string[]) => boolean;
   setBranch: (branch: Branch) => void;
   logout: () => Promise<void>;
   loading: boolean;
 };
 const AuthContext = createContext<Context | null>(null);
+const EMPTY: string[] = [];
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<Profile | null>(null);
   const [branch, setBranchState] = useState<Branch | null>(null);
@@ -47,8 +59,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       router.replace('/login');
     }
   }
+  const currentAccess = user?.access?.find((x) => String(x.branchId) === String(branch?.id));
+  const roles = currentAccess?.roles ?? EMPTY;
+  const permissions = currentAccess?.permissions ?? EMPTY;
+  const can = (...required: string[]) => required.every((permission) => permissions.includes(permission));
+
   return (
-    <AuthContext.Provider value={{ user, branch, setBranch, logout, loading }}>
+    <AuthContext.Provider value={{ user, branch, roles, permissions, can, setBranch, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );

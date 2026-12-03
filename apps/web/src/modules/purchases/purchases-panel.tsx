@@ -28,32 +28,46 @@ type Line = {
   unitCost: number;
   discount: number;
   lotNumber: string;
+  manufactureDate: string;
   expirationDate: string;
 };
+type PaymentMethod = { id: string; name: string; requiresReference: boolean };
+type Payment = { methodId: string; amount: number; reference: string };
+const emptyLine = (): Line => ({
+  productId: '',
+  quantity: 1,
+  unitCost: 0,
+  discount: 0,
+  lotNumber: '',
+  manufactureDate: '',
+  expirationDate: '',
+});
 export function PurchasesPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
   const [items, setItems] = useState<Purchase[]>([]);
   const [suppliers, setSuppliers] = useState<Option[]>([]);
   const [products, setProducts] = useState<Option[]>([]);
   const [warehouses, setWarehouses] = useState<Option[]>([]);
+  const [methods, setMethods] = useState<PaymentMethod[]>([]);
   const [open, setOpen] = useState(false);
-  const [lines, setLines] = useState<Line[]>([
-    { productId: '', quantity: 1, unitCost: 0, discount: 0, lotNumber: '', expirationDate: '' },
-  ]);
+  const [lines, setLines] = useState<Line[]>([emptyLine()]);
+  const [payments, setPayments] = useState<Payment[]>([]);
   const [notice, setNotice] = useState('');
   const load = useCallback(async () => {
     if (!branch) return;
     try {
-      const [p, s, pr, w] = await Promise.all([
+      const [p, s, pr, w, pm] = await Promise.all([
         apiFetch<{ data: Purchase[] }>(`/purchases?branchId=${branch.id}`),
         apiFetch<{ data: Option[] }>('/suppliers'),
         apiFetch<{ data: Option[] }>('/products?limit=200'),
         apiFetch<{ data: Option[] }>(`/inventory/warehouses?branchId=${branch.id}`),
+        apiFetch<{ data: PaymentMethod[] }>('/purchases/payment-methods'),
       ]);
       setItems(p.data);
       setSuppliers(s.data);
       setProducts(pr.data);
       setWarehouses(w.data);
+      setMethods(pm.data);
     } catch (e) {
       setNotice(reportError(e, 'PurchasesPanel'));
     }
@@ -75,6 +89,13 @@ export function PurchasesPanel() {
     e.preventDefault();
     if (!branch) return;
     const d = new FormData(e.currentTarget);
+    for (const payment of payments) {
+      const method = methods.find((x) => String(x.id) === payment.methodId);
+      if (!method) return setNotice('Selecciona un método de pago válido');
+      if (!(Number(payment.amount) > 0)) return setNotice('Cada pago debe tener un importe mayor que cero');
+      if (method.requiresReference && !payment.reference.trim())
+        return setNotice(`Ingresa la referencia de la operación para ${method.name}`);
+    }
     try {
       await apiFetch('/purchases', {
         method: 'POST',
@@ -93,12 +114,19 @@ export function PurchasesPanel() {
             unitCost: Number(x.unitCost),
             discount: Number(x.discount),
             lotNumber: x.lotNumber || undefined,
+            manufactureDate: x.manufactureDate || undefined,
             expirationDate: x.expirationDate || undefined,
           })),
-          payments: [],
+          payments: payments.map((x) => ({
+            paymentMethodId: Number(x.methodId),
+            amount: Number(x.amount),
+            reference: x.reference.trim() || undefined,
+          })),
         }),
       });
       setOpen(false);
+      setLines([emptyLine()]);
+      setPayments([]);
       setNotice('Compra registrada e inventario actualizado');
       await load();
     } catch (e) {
@@ -123,9 +151,11 @@ export function PurchasesPanel() {
           <h1>Compras</h1>
           <p>Ingreso de mercadería y actualización automática de costos y stock.</p>
         </div>
-        <button className="primary" onClick={() => setOpen(true)}>
-          Registrar compra
-        </button>
+        {can('COMPRAS.CREAR') && (
+          <button className="primary" onClick={() => setOpen(true)}>
+            Registrar compra
+          </button>
+        )}
       </div>
       {notice && <div className="notice">{notice}</div>}
       <section className="panel">
@@ -160,7 +190,7 @@ export function PurchasesPanel() {
                     <span className={x.status === 'REGISTRADA' ? 'badge ok' : 'badge'}>{x.status}</span>
                   </td>
                   <td>
-                    {x.status === 'REGISTRADA' && (
+                    {x.status === 'REGISTRADA' && can('COMPRAS.ANULAR') && (
                       <button className="link danger" onClick={() => cancel(x)}>
                         Anular
                       </button>
@@ -269,13 +299,30 @@ export function PurchasesPanel() {
                     required
                   />
                   <input
+                    aria-label="Descuento"
+                    placeholder="Descuento"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={line.discount}
+                    onChange={(e) => update(index, 'discount', e.target.valueAsNumber || 0)}
+                  />
+                  <input
                     aria-label="Lote"
                     placeholder="Lote"
                     value={line.lotNumber}
                     onChange={(e) => update(index, 'lotNumber', e.target.value)}
                   />
                   <input
+                    aria-label="Fecha de fabricación"
+                    title="Fecha de fabricación"
+                    type="date"
+                    value={line.manufactureDate}
+                    onChange={(e) => update(index, 'manufactureDate', e.target.value)}
+                  />
+                  <input
                     aria-label="Vencimiento"
+                    title="Fecha de vencimiento"
                     type="date"
                     value={line.expirationDate}
                     onChange={(e) => update(index, 'expirationDate', e.target.value)}
@@ -286,18 +333,84 @@ export function PurchasesPanel() {
                 </div>
               ))}
             </div>
-            <button
-              type="button"
-              className="secondary"
-              onClick={() =>
-                setLines((x) => [
-                  ...x,
-                  { productId: '', quantity: 1, unitCost: 0, discount: 0, lotNumber: '', expirationDate: '' },
-                ])
-              }
-            >
+            <button type="button" className="secondary" onClick={() => setLines((x) => [...x, emptyLine()])}>
               Agregar producto
             </button>
+            <div className="panel-head purchase-payments-head">
+              <div>
+                <h3>Pagos de la compra</h3>
+                <p>Opcional. Lo no pagado quedará como saldo pendiente del proveedor.</p>
+              </div>
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  const method = methods[0];
+                  if (method)
+                    setPayments((x) => [...x, { methodId: String(method.id), amount: 0, reference: '' }]);
+                }}
+                disabled={!methods.length}
+              >
+                + Agregar pago
+              </button>
+            </div>
+            {payments.map((payment, index) => {
+              const method = methods.find((x) => String(x.id) === payment.methodId);
+              return (
+                <div className="payment-row" key={index}>
+                  <select
+                    aria-label="Método de pago"
+                    value={payment.methodId}
+                    onChange={(e) =>
+                      setPayments((rows) =>
+                        rows.map((row, i) => (i === index ? { ...row, methodId: e.target.value } : row)),
+                      )
+                    }
+                  >
+                    {methods.map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.name}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    aria-label="Importe pagado"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={payment.amount}
+                    onChange={(e) =>
+                      setPayments((rows) =>
+                        rows.map((row, i) =>
+                          i === index ? { ...row, amount: e.target.valueAsNumber } : row,
+                        ),
+                      )
+                    }
+                  />
+                  <button
+                    type="button"
+                    aria-label="Quitar pago"
+                    onClick={() => setPayments((rows) => rows.filter((_, i) => i !== index))}
+                  >
+                    ×
+                  </button>
+                  {method?.requiresReference && (
+                    <input
+                      className="payment-reference"
+                      aria-label="Referencia del pago"
+                      placeholder="N.° de operación / voucher"
+                      maxLength={100}
+                      value={payment.reference}
+                      onChange={(e) =>
+                        setPayments((rows) =>
+                          rows.map((row, i) => (i === index ? { ...row, reference: e.target.value } : row)),
+                        )
+                      }
+                    />
+                  )}
+                </div>
+              );
+            })}
             <div className="purchase-total">
               <span>Subtotal sin IGV</span>
               <b>S/ {subtotal.toFixed(2)}</b>

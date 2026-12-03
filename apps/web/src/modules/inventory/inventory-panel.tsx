@@ -17,7 +17,7 @@ type Stock = {
   stockValue: number;
 };
 export function InventoryPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
   const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
   const [stock, setStock] = useState<Stock[]>([]);
   const [warehouse, setWarehouse] = useState('');
@@ -91,9 +91,11 @@ export function InventoryPanel() {
           <h1>Existencias</h1>
           <p>Stock disponible, valorización y ajustes.</p>
         </div>
-        <button className="secondary" onClick={addWarehouse}>
-          Nuevo almacén
-        </button>
+        {can('ALMACENES.EDITAR') && (
+          <button className="secondary" onClick={addWarehouse}>
+            Nuevo almacén
+          </button>
+        )}
       </div>
       {notice && <div className="notice">{notice}</div>}
       <section className="summary-grid">
@@ -152,9 +154,11 @@ export function InventoryPanel() {
                   <td>S/ {Number(x.averageCost).toFixed(4)}</td>
                   <td>S/ {Number(x.stockValue).toFixed(2)}</td>
                   <td>
-                    <button className="link" onClick={() => setAdjust(x)}>
-                      Ajustar
-                    </button>
+                    {can('INVENTARIO.AJUSTAR') && (
+                      <button className="link" onClick={() => setAdjust(x)}>
+                        Ajustar
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

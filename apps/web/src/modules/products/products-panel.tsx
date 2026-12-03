@@ -1,11 +1,13 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { apiFetch, reportError } from '../../lib/api-client';
+import { useAuth } from '../auth/auth-context';
 type Item = {
   id: string;
   sku: string;
   codigoBarras?: string;
   nombre: string;
+  descripcion?: string;
   categoriaId?: string;
   categoria?: string;
   marcaId?: string;
@@ -27,6 +29,7 @@ const blank = {
   sku: '',
   codigoBarras: '',
   nombre: '',
+  descripcion: '',
   categoriaId: '',
   marcaId: '',
   unidadMedidaCodigo: 'NIU',
@@ -41,6 +44,7 @@ const blank = {
   activo: true,
 };
 export function ProductsPanel() {
+  const { can } = useAuth();
   const [items, setItems] = useState<Item[]>([]);
   const [catalogs, setCatalogs] = useState<{
     categories: Cat[];
@@ -71,8 +75,8 @@ export function ProductsPanel() {
     e.preventDefault();
     if (!editing) return;
     try {
-      await apiFetch('/products', {
-        method: 'POST',
+      await apiFetch(editing.id ? `/products/${editing.id}` : '/products', {
+        method: editing.id ? 'PUT' : 'POST',
         body: JSON.stringify({
           ...editing,
           id: editing.id ? Number(editing.id) : undefined,
@@ -99,9 +103,11 @@ export function ProductsPanel() {
           <h1>Productos</h1>
           <p>Precios, impuestos y controles de inventario.</p>
         </div>
-        <button className="primary" onClick={() => setEditing(blank)}>
-          Nuevo producto
-        </button>
+        {can('PRODUCTOS.CREAR') && (
+          <button className="primary" onClick={() => setEditing(blank)}>
+            Nuevo producto
+          </button>
+        )}
       </div>
       {notice && <div className="notice">{notice}</div>}
       <section className="panel">
@@ -144,9 +150,11 @@ export function ProductsPanel() {
                     </span>
                   </td>
                   <td>
-                    <button className="link" onClick={() => setEditing(x)}>
-                      Editar
-                    </button>
+                    {can('PRODUCTOS.EDITAR') && (
+                      <button className="link" onClick={() => setEditing(x)}>
+                        Editar
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -185,6 +193,15 @@ export function ProductsPanel() {
                   value={editing.nombre ?? ''}
                   onChange={(e) => set('nombre', e.target.value)}
                   required
+                />
+              </label>
+              <label className="span2">
+                Descripción
+                <textarea
+                  rows={3}
+                  value={editing.descripcion ?? ''}
+                  onChange={(e) => set('descripcion', e.target.value)}
+                  placeholder="Detalle opcional para identificar el producto"
                 />
               </label>
               <label>
@@ -271,6 +288,14 @@ export function ProductsPanel() {
               <label className="check">
                 <input
                   type="checkbox"
+                  checked={editing.precioIncluyeIgv ?? true}
+                  onChange={(e) => set('precioIncluyeIgv', e.target.checked)}
+                />
+                El precio de venta incluye IGV
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
                   checked={editing.controlaStock ?? true}
                   onChange={(e) => set('controlaStock', e.target.checked)}
                 />
@@ -294,6 +319,14 @@ export function ProductsPanel() {
                   }}
                 />
                 Controla vencimiento
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={editing.activo ?? true}
+                  onChange={(e) => set('activo', e.target.checked)}
+                />
+                Producto activo
               </label>
             </div>
             <div className="modal-actions">

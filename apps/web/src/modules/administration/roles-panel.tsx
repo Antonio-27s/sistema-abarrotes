@@ -1,9 +1,13 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { apiFetch, reportError } from '../../lib/api-client';
+import { useAuth } from '../auth/auth-context';
+import { roleDisplayName } from '../auth/access-control';
 type Permission = { id: string; codigo: string; modulo: string; accion: string; descripcion: string };
 type Role = { id: string; codigo: string; nombre: string; activo: boolean; permisos: Permission[] };
 export function RolesPanel() {
+  const { can } = useAuth();
+  const canEdit = can('ROLES.EDITAR');
   const [roles, setRoles] = useState<Role[]>([]);
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [editing, setEditing] = useState<Partial<Role> | null>(null);
@@ -69,9 +73,11 @@ export function RolesPanel() {
           <h1>Roles y permisos</h1>
           <p>Define qué operaciones puede realizar cada perfil.</p>
         </div>
-        <button className="primary" onClick={() => edit()}>
-          Nuevo rol
-        </button>
+        {canEdit && (
+          <button className="primary" onClick={() => edit()}>
+            Nuevo rol
+          </button>
+        )}
       </div>
       {notice && <div className="notice">{notice}</div>}
       <section className="role-grid">
@@ -80,11 +86,13 @@ export function RolesPanel() {
             <div className="panel-head">
               <div>
                 <span className="badge role">{role.codigo}</span>
-                <h2>{role.nombre}</h2>
+                <h2>{roleDisplayName(role.codigo, role.nombre)}</h2>
               </div>
-              <button className="link" onClick={() => edit(role)}>
-                Editar
-              </button>
+              {canEdit && (
+                <button className="link" onClick={() => edit(role)}>
+                  Editar
+                </button>
+              )}
             </div>
             <p>{role.permisos.length} permisos asignados</p>
             <div className="permission-preview">
@@ -121,6 +129,14 @@ export function RolesPanel() {
                   onChange={(e) => setEditing({ ...editing, nombre: e.target.value })}
                   required
                 />
+              </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={editing.activo ?? true}
+                  onChange={(e) => setEditing({ ...editing, activo: e.target.checked })}
+                />
+                Rol activo
               </label>
             </div>
             <h3>Permisos</h3>

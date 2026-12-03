@@ -31,7 +31,8 @@ type PriceItem = {
   price: number;
 };
 export function PricingPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
+  const canEdit = can('PRECIOS.EDITAR');
   const [products, setProducts] = useState<Product[]>([]);
   const [lists, setLists] = useState<PriceList[]>([]);
   const [selectedProduct, setSelectedProduct] = useState('');
@@ -185,13 +186,15 @@ export function PricingPanel() {
               <h2>Presentaciones</h2>
               <p>El factor siempre se expresa respecto a la unidad base.</p>
             </div>
-            <button
-              className="secondary"
-              disabled={!selectedProduct}
-              onClick={() => setPresentationOpen(true)}
-            >
-              Nueva presentación
-            </button>
+            {canEdit && (
+              <button
+                className="secondary"
+                disabled={!selectedProduct}
+                onClick={() => setPresentationOpen(true)}
+              >
+                Nueva presentación
+              </button>
+            )}
           </div>
           <select
             className="search"
@@ -248,9 +251,11 @@ export function PricingPanel() {
               <h2>Listas de precios</h2>
               <p>Minorista, mayorista o por sucursal.</p>
             </div>
-            <button className="secondary" onClick={createList}>
-              Nueva lista
-            </button>
+            {canEdit && (
+              <button className="secondary" onClick={createList}>
+                Nueva lista
+              </button>
+            )}
           </div>
           {lists.map((x) => (
             <button
@@ -264,7 +269,10 @@ export function PricingPanel() {
                   {x.code} · {x.items} precios
                 </small>
               </span>
-              {x.isDefault && <span className="badge ok">Predeterminada</span>}
+              <span>
+                {x.isDefault && <span className="badge ok">Predeterminada</span>}
+                {!x.active && <span className="badge">Inactiva</span>}
+              </span>
             </button>
           ))}
         </section>
@@ -278,19 +286,31 @@ export function PricingPanel() {
                 <input
                   type="checkbox"
                   checked={selectedList.isDefault}
+                  disabled={!canEdit}
                   onChange={(e) => setSelectedList({ ...selectedList, isDefault: e.target.checked })}
                 />
                 Lista predeterminada
               </label>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={selectedList.active}
+                  disabled={!canEdit}
+                  onChange={(e) => setSelectedList({ ...selectedList, active: e.target.checked })}
+                />
+                Lista activa
+              </label>
             </div>
-            <div className="actions compact">
-              <button className="secondary" onClick={addPrice}>
-                Agregar precio
-              </button>
-              <button className="primary" onClick={saveList}>
-                Guardar lista
-              </button>
-            </div>
+            {canEdit && (
+              <div className="actions compact">
+                <button className="secondary" onClick={addPrice}>
+                  Agregar precio
+                </button>
+                <button className="primary" onClick={saveList}>
+                  Guardar lista
+                </button>
+              </div>
+            )}
           </div>
           <div className="table-wrap">
             <table>
@@ -315,6 +335,7 @@ export function PricingPanel() {
                         type="number"
                         min="0"
                         step="0.01"
+                        readOnly={!canEdit}
                         value={x.price}
                         onChange={(e) =>
                           setListItems((rows) =>
@@ -324,12 +345,14 @@ export function PricingPanel() {
                       />
                     </td>
                     <td>
-                      <button
-                        className="close"
-                        onClick={() => setListItems((rows) => rows.filter((_, j) => j !== i))}
-                      >
-                        ×
-                      </button>
+                      {canEdit && (
+                        <button
+                          className="close"
+                          onClick={() => setListItems((rows) => rows.filter((_, j) => j !== i))}
+                        >
+                          ×
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}

@@ -229,7 +229,7 @@ export function ReportsDashboard() {
               <thead>
                 <tr>
                   <th>Caja</th>
-                  <th>Cajero</th>
+                  <th>Vendedor</th>
                   <th>Diferencia</th>
                 </tr>
               </thead>

@@ -5,7 +5,7 @@ import { useAuth } from '../auth/auth-context';
 type Item = { id: string; description: string; quantity: number; returned: number; total: number };
 type Sale = { id: string; items: Item[] };
 type Context = {
-  methods: Array<{ id: string; name: string }>;
+  methods: Array<{ id: string; name: string; requiresReference: boolean }>;
   shifts: Array<{ id: string; cashRegister: string }>;
   series: Array<{ voucherType: string; series: string }>;
 };
@@ -24,6 +24,7 @@ export function ReturnDialog({
   const [reason, setReason] = useState('');
   const [series, setSeries] = useState('');
   const [method, setMethod] = useState('');
+  const [reference, setReference] = useState('');
   const [shift, setShift] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -52,6 +53,11 @@ export function ReturnDialog({
       .filter((x) => (quantities[x.id] || 0) > 0)
       .map((x) => ({ saleDetailId: Number(x.id), quantity: quantities[x.id] }));
     if (!items.length) return;
+    const selectedMethod = context?.methods.find((x) => String(x.id) === method);
+    if (selectedMethod?.requiresReference && !reference.trim()) {
+      setError(`Ingresa la referencia de la operación para ${selectedMethod.name}`);
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -66,6 +72,7 @@ export function ReturnDialog({
               paymentMethodId: Number(method),
               cashShiftId: Number(shift),
               amount: Number(amount.toFixed(2)),
+              reference: reference.trim() || undefined,
             },
           ],
         }),
@@ -159,6 +166,18 @@ export function ReturnDialog({
               ))}
             </select>
           </label>
+          {context?.methods.find((x) => String(x.id) === method)?.requiresReference && (
+            <label>
+              Referencia del reembolso
+              <input
+                value={reference}
+                onChange={(e) => setReference(e.target.value)}
+                placeholder="N.° de operación / voucher"
+                maxLength={100}
+                required
+              />
+            </label>
+          )}
           <label>
             Turno para reembolso
             <select value={shift} onChange={(e) => setShift(e.target.value)} required>

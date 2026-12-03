@@ -49,9 +49,9 @@ pnpm --filter @abarrotes/web build
 
 ## Estado verificado
 
-- Migraciones `0001`–`0013` ejecutadas en PostgreSQL 16 desde una base vacía.
+- Migraciones `0001`–`0015` versionadas; `0001`–`0013` ejecutadas previamente en PostgreSQL 16 desde una base vacía.
 - Smoke tests y contratos SQL aprobados.
-- 21 suites y 48 pruebas API aprobadas.
+- 23 suites y 59 pruebas API aprobadas.
 - Builds de contracts, API y web aprobados.
 - Autenticación y acceso al panel comprobados en Codespaces.
 

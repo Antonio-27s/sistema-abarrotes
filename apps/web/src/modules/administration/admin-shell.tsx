@@ -4,29 +4,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useAuth } from '../auth/auth-context';
+import { mainNavigation, requiredPermission, roleLabel } from '../auth/access-control';
 import { NavIcon } from './nav-icon';
 
-const nav = [
-  ['/dashboard', 'Resumen'],
-  ['/dashboard/pos', 'Punto de venta'],
-  ['/dashboard/ventas', 'Historial de ventas'],
-  ['/dashboard/productos', 'Productos'],
-  ['/dashboard/precios', 'Presentaciones y precios'],
-  ['/dashboard/inventario', 'Inventario'],
-  ['/dashboard/lotes', 'Lotes y vencimientos'],
-  ['/dashboard/transferencias', 'Transferencias'],
-  ['/dashboard/caja', 'Caja y turnos'],
-  ['/dashboard/proveedores', 'Proveedores'],
-  ['/dashboard/compras', 'Compras'],
-  ['/dashboard/reportes', 'Reportes'],
-  ['/dashboard/configuracion', 'Empresa y sucursales'],
-  ['/dashboard/usuarios', 'Usuarios'],
-  ['/dashboard/roles', 'Roles y permisos'],
-];
-
 export function AdminShell({ children }: { children: ReactNode }) {
-  const { user, branch, setBranch, logout, loading } = useAuth();
+  const { user, branch, roles, can, setBranch, logout, loading } = useAuth();
   const path = usePathname();
+  const visibleNavigation = mainNavigation.filter((item) => !item.permission || can(item.permission));
+  const required = requiredPermission(path);
+  const allowed = !required || can(required);
 
   if (loading) {
     return (
@@ -49,7 +35,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         </Link>
         <span className="nav-label">Menú principal</span>
         <nav>
-          {nav.map(([href, label]) => (
+          {visibleNavigation.map(({ href, label }) => (
             <Link key={href} className={path === href ? 'active' : ''} href={href}>
               <NavIcon href={href} />
               {label}
@@ -59,6 +45,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
         <div className="sidebar-footer">
           <small>Sesión activa</small>
           <strong>{user?.name}</strong>
+          {roles.length > 0 && <small>{roles.map((code) => roleLabel(code)).join(' · ')}</small>}
           <button onClick={logout}>Cerrar sesión</button>
         </div>
       </aside>
@@ -82,7 +69,20 @@ export function AdminShell({ children }: { children: ReactNode }) {
           </div>
           <span className="user-chip">{user?.username}</span>
         </header>
-        {children}
+        {allowed ? (
+          children
+        ) : (
+          <main className="page">
+            <section className="panel empty-state">
+              <span className="eyebrow">ACCESO RESTRINGIDO</span>
+              <h1>No tienes permiso para este módulo</h1>
+              <p>Tu rol en la sucursal activa no incluye la operación solicitada.</p>
+              <Link className="primary" href="/dashboard">
+                Volver al resumen
+              </Link>
+            </section>
+          </main>
+        )}
       </div>
     </div>
   );

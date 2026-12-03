@@ -5,6 +5,7 @@ import { AdministrationService } from '../application/administration.service';
 import { assignmentSchema, roleSchema, statusSchema, userSchema } from '../dto/administration.schemas';
 import { CurrentUser } from '../decorators/current-user.decorator';
 import { RequirePermissions } from '../decorators/require-permissions.decorator';
+import { RequireAnyPermission } from '../decorators/require-any-permission.decorator';
 import { AccessTokenGuard } from '../guards/access-token.guard';
 import { PermissionsGuard } from '../guards/permissions.guard';
 @Controller('administration')
@@ -34,7 +35,9 @@ export class AdministrationController {
   ) {
     return { data: await this.service.assign(id, parseInput(assignmentSchema, b), u.id) };
   }
-  @Get('roles') @RequirePermissions('USUARIOS.VER') async roles() {
+  @Get('roles')
+  @RequireAnyPermission('USUARIOS.VER', 'ROLES.EDITAR')
+  async roles() {
     return { data: await this.service.roles() };
   }
   @Post('roles') @RequirePermissions('ROLES.EDITAR') async role(
@@ -43,7 +46,9 @@ export class AdministrationController {
   ) {
     return { data: await this.service.saveRole(parseInput(roleSchema, b), u.id) };
   }
-  @Get('permissions') @RequirePermissions('USUARIOS.VER') async permissions() {
+  @Get('permissions')
+  @RequireAnyPermission('USUARIOS.VER', 'ROLES.EDITAR')
+  async permissions() {
     return { data: await this.service.permissions() };
   }
 }

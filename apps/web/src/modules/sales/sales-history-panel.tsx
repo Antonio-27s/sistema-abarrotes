@@ -43,7 +43,7 @@ type Detail = Sale & {
   payments: Array<{ id: string; method: string; amount: number; reference?: string; status: string }>;
 };
 export function SalesHistoryPanel() {
-  const { branch } = useAuth();
+  const { branch, can } = useAuth();
   const [items, setItems] = useState<Sale[]>([]);
   const [detail, setDetail] = useState<Detail | null>(null);
   const [returnOpen, setReturnOpen] = useState(false);
@@ -150,7 +150,7 @@ export function SalesHistoryPanel() {
                 <th>Fecha</th>
                 <th>Comprobante</th>
                 <th>Cliente</th>
-                <th>Cajero</th>
+                <th>Vendedor</th>
                 <th>Pagado</th>
                 <th>Total</th>
                 <th>Estado</th>
@@ -285,12 +285,12 @@ export function SalesHistoryPanel() {
               <button className="primary" onClick={downloadPdf}>
                 Descargar PDF
               </button>
-              {['EMITIDA', 'DEVUELTA_PARCIAL'].includes(detail.status) && (
+              {can('VENTAS.DEVOLVER') && ['EMITIDA', 'DEVUELTA_PARCIAL'].includes(detail.status) && (
                 <button className="secondary" onClick={() => setReturnOpen(true)}>
                   Devolver productos
                 </button>
               )}
-              {detail.status === 'EMITIDA' && (
+              {can('VENTAS.ANULAR') && detail.status === 'EMITIDA' && (
                 <button className="danger-button" onClick={cancel}>
                   Anular venta
                 </button>

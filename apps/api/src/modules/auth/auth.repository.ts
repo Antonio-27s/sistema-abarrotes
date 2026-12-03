@@ -12,6 +12,11 @@ export interface AuthSessionRow {
   username: string;
   nombre: string;
 }
+export interface BranchAccessRow {
+  branchId: bigint;
+  roles: string[];
+  permissions: string[];
+}
 @Injectable()
 export class AuthRepository {
   constructor(private readonly db: PrismaService) {}
@@ -46,8 +51,26 @@ export class AuthRepository {
   }
   async profile(userId: number) {
     const rows = await this.db.$queryRaw<Array<AuthenticatedUser & { roles: string[]; branches: unknown[] }>>(
-      Prisma.sql`SELECT u.id,u.uuid::text,u.username::text,u.nombre AS name,COALESCE(array_agg(DISTINCT r.codigo) FILTER(WHERE r.codigo IS NOT NULL),'{}') AS roles,COALESCE(jsonb_agg(DISTINCT jsonb_build_object('id',s.id,'code',s.codigo,'name',s.nombre)) FILTER(WHERE s.id IS NOT NULL),'[]') AS branches FROM seguridad.usuario u LEFT JOIN seguridad.usuario_rol ur ON ur.usuario_id=u.id LEFT JOIN seguridad.rol r ON r.id=ur.rol_id LEFT JOIN configuracion.sucursal s ON s.id=ur.sucursal_id AND s.activo WHERE u.id=${userId}::bigint AND u.activo GROUP BY u.id`,
+      Prisma.sql`SELECT u.id,u.uuid::text,u.username::text,u.nombre AS name,COALESCE(array_agg(DISTINCT r.codigo) FILTER(WHERE r.codigo IS NOT NULL AND r.activo),'{}') AS roles,COALESCE(jsonb_agg(DISTINCT jsonb_build_object('id',s.id,'code',s.codigo,'name',s.nombre)) FILTER(WHERE s.id IS NOT NULL),'[]') AS branches FROM seguridad.usuario u LEFT JOIN seguridad.usuario_rol ur ON ur.usuario_id=u.id LEFT JOIN seguridad.rol r ON r.id=ur.rol_id AND r.activo LEFT JOIN configuracion.sucursal s ON s.id=ur.sucursal_id AND s.activo AND r.id IS NOT NULL WHERE u.id=${userId}::bigint AND u.activo GROUP BY u.id`,
     );
     return rows[0];
+  }
+  async branchAccess(userId: number) {
+    const rows = await this.db.$queryRaw<BranchAccessRow[]>(Prisma.sql`
+      SELECT ur.sucursal_id AS "branchId",
+        COALESCE(array_agg(DISTINCT r.codigo) FILTER (WHERE r.activo), '{}') AS roles,
+        COALESCE(array_agg(DISTINCT p.codigo) FILTER (WHERE r.activo AND p.codigo IS NOT NULL), '{}') AS permissions
+      FROM seguridad.usuario_rol ur
+      JOIN seguridad.rol r ON r.id=ur.rol_id
+      LEFT JOIN seguridad.rol_permiso rp ON rp.rol_id=r.id AND r.activo
+      LEFT JOIN seguridad.permiso p ON p.id=rp.permiso_id
+      WHERE ur.usuario_id=${userId}::bigint
+      GROUP BY ur.sucursal_id
+    `);
+    return rows.map((row) => ({
+      branchId: Number(row.branchId),
+      roles: row.roles ?? [],
+      permissions: row.permissions ?? [],
+    }));
   }
 }

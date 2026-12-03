@@ -39,7 +39,8 @@ const emptyCompany = {
   preciosIncluyenIgv: true,
 };
 export function ConfigurationPanel() {
-  const { branch: activeBranch } = useAuth();
+  const { branch: activeBranch, can } = useAuth();
+  const canEdit = can('CONFIGURACION.EDITAR');
   const [company, setCompany] = useState<Company | typeof emptyCompany>(emptyCompany);
   const [branches, setBranches] = useState<Branch[]>([]);
   const [branch, setBranch] = useState<Partial<Branch> | null>(null);
@@ -120,9 +121,11 @@ export function ConfigurationPanel() {
             <h2>Datos de la empresa</h2>
             <p>Los cambios de RUC y razón social quedan auditados.</p>
           </div>
-          <button className="primary" disabled={busy}>
-            Guardar cambios
-          </button>
+          {canEdit && (
+            <button className="primary" disabled={busy}>
+              Guardar cambios
+            </button>
+          )}
         </div>
         <div className="form-grid">
           <label>
@@ -210,21 +213,23 @@ export function ConfigurationPanel() {
             <h2>Sucursales</h2>
             <p>Una sucursal puede tener almacenes, cajas y usuarios propios.</p>
           </div>
-          <button
-            className="secondary"
-            onClick={() =>
-              setBranch({
-                codigo: '',
-                nombre: '',
-                direccion: '',
-                ubigeo: '',
-                esPrincipal: false,
-                activo: true,
-              })
-            }
-          >
-            Nueva sucursal
-          </button>
+          {canEdit && (
+            <button
+              className="secondary"
+              onClick={() =>
+                setBranch({
+                  codigo: '',
+                  nombre: '',
+                  direccion: '',
+                  ubigeo: '',
+                  esPrincipal: false,
+                  activo: true,
+                })
+              }
+            >
+              Nueva sucursal
+            </button>
+          )}
         </div>
         <div className="table-wrap">
           <table>
@@ -253,9 +258,11 @@ export function ConfigurationPanel() {
                     </span>
                   </td>
                   <td>
-                    <button className="link" onClick={() => setBranch(x)}>
-                      Editar
-                    </button>
+                    {canEdit && (
+                      <button className="link" onClick={() => setBranch(x)}>
+                        Editar
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}

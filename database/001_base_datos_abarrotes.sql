@@ -836,11 +836,11 @@ INSERT INTO maestros.metodo_pago(codigo,nombre,tipo,requiere_referencia,afecta_c
 ('EFECTIVO','Efectivo','EFECTIVO',false,true),('TARJETA_DEBITO','Tarjeta de débito','TARJETA',true,true),('TARJETA_CREDITO','Tarjeta de crédito','TARJETA',true,true),('YAPE','Yape','BILLETERA',true,true),('PLIN','Plin','BILLETERA',true,true),('TRANSFERENCIA','Transferencia bancaria','TRANSFERENCIA',true,true),('DEPOSITO','Depósito bancario','DEPOSITO',true,true),('CREDITO','Crédito','CREDITO',false,false)
 ON CONFLICT (codigo) DO NOTHING;
 
-INSERT INTO seguridad.rol(codigo,nombre) VALUES ('ADMIN','Administrador'),('CAJERO','Cajero'),('ALMACENERO','Almacenero') ON CONFLICT DO NOTHING;
+INSERT INTO seguridad.rol(codigo,nombre) VALUES ('ADMIN','Administrador'),('VENDEDOR','Vendedor'),('ALMACENERO','Almacenero') ON CONFLICT DO NOTHING;
 INSERT INTO seguridad.permiso(codigo,modulo,accion,descripcion) VALUES
 ('VENTAS.CREAR','VENTAS','CREAR','Registrar ventas'),('VENTAS.ANULAR','VENTAS','ANULAR','Anular ventas'),('CAJA.ABRIR','CAJA','ABRIR','Abrir caja'),('CAJA.CERRAR','CAJA','CERRAR','Cerrar caja'),('INVENTARIO.AJUSTAR','INVENTARIO','AJUSTAR','Registrar ajustes'),('INVENTARIO.TRANSFERIR','INVENTARIO','TRANSFERIR','Transferir stock'),('COMPRAS.CREAR','COMPRAS','CREAR','Registrar compras'),('REPORTES.VER','REPORTES','VER','Consultar reportes') ON CONFLICT DO NOTHING;
 INSERT INTO seguridad.rol_permiso(rol_id,permiso_id) SELECT r.id,p.id FROM seguridad.rol r CROSS JOIN seguridad.permiso p WHERE r.codigo='ADMIN' ON CONFLICT DO NOTHING;
-INSERT INTO seguridad.rol_permiso(rol_id,permiso_id) SELECT r.id,p.id FROM seguridad.rol r JOIN seguridad.permiso p ON p.codigo IN ('VENTAS.CREAR','CAJA.ABRIR','CAJA.CERRAR') WHERE r.codigo='CAJERO' ON CONFLICT DO NOTHING;
+INSERT INTO seguridad.rol_permiso(rol_id,permiso_id) SELECT r.id,p.id FROM seguridad.rol r JOIN seguridad.permiso p ON p.codigo IN ('VENTAS.CREAR','CAJA.ABRIR','CAJA.CERRAR') WHERE r.codigo='VENDEDOR' ON CONFLICT DO NOTHING;
 INSERT INTO seguridad.rol_permiso(rol_id,permiso_id) SELECT r.id,p.id FROM seguridad.rol r JOIN seguridad.permiso p ON p.codigo IN ('INVENTARIO.AJUSTAR','INVENTARIO.TRANSFERIR','COMPRAS.CREAR') WHERE r.codigo='ALMACENERO' ON CONFLICT DO NOTHING;
 
 -- Triggers de actualización.

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { parseInput } from '../../../shared/application/validation';
 import type { AuthenticatedUser } from '../../auth/auth.types';
 import { CurrentUser } from '../../seguridad/decorators/current-user.decorator';
@@ -21,11 +21,23 @@ export class ProductsController {
   @Get('catalogs') @RequirePermissions('PRODUCTOS.VER') async catalogs() {
     return { data: await this.service.catalogs() };
   }
-  @Post() @RequirePermissions('PRODUCTOS.CREAR', 'PRODUCTOS.EDITAR') async save(
+  @Post() @RequirePermissions('PRODUCTOS.CREAR') async create(
     @Body() body: unknown,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return { data: await this.service.saveProduct(parseInput(productSchema, body), user.id) };
+  }
+  @Put(':id') @RequirePermissions('PRODUCTOS.EDITAR') async update(
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    const productId = Number(id);
+    const input = parseInput(productSchema, {
+      ...(typeof body === 'object' && body !== null ? body : {}),
+      id: productId,
+    });
+    return { data: await this.service.saveProduct(input, user.id) };
   }
   @Post('categories') @RequirePermissions('PRODUCTOS.CATALOGOS') async category(
     @Body() body: unknown,

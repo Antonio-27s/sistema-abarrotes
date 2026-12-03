@@ -19,15 +19,28 @@ type CartItem = Product & {
   conversionFactor: number;
   basePrice: number;
 };
+type PaymentMethod = {
+  id: string;
+  code: string;
+  name: string;
+  type: 'EFECTIVO' | 'TARJETA' | 'BILLETERA' | 'TRANSFERENCIA' | 'DEPOSITO' | 'CREDITO';
+  requiresReference: boolean;
+};
 type Context = {
   priceLists: Array<{ id: string; name: string; isDefault: boolean }>;
-  methods: Array<{ id: string; code: string; name: string; requiresReference: boolean }>;
+  methods: PaymentMethod[];
   series: Array<{ voucherType: string; series: string }>;
   shifts: Array<{ id: string; cashRegister: string }>;
   warehouses: Array<{ id: string; name: string }>;
 };
 type Customer = { id: string; documentNumber?: string; name: string };
-type Payment = { methodId: string; amount: number; reference: string };
+type Payment = {
+  methodId: string;
+  amount: number;
+  reference: string;
+  financialInstitution: string;
+  lastFourDigits: string;
+};
 export function PosPanel() {
   const { branch } = useAuth();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -160,7 +173,13 @@ export function PosPanel() {
     if (method)
       setPayments((x) => [
         ...x,
-        { methodId: String(method.id), amount: Math.max(total - paid, 0), reference: '' },
+        {
+          methodId: String(method.id),
+          amount: Math.max(total - paid, 0),
+          reference: '',
+          financialInstitution: '',
+          lastFourDigits: '',
+        },
       ]);
   }
   function chooseVoucher(type: string) {
@@ -173,6 +192,15 @@ export function PosPanel() {
     if (voucher === '01' && customer?.documentNumber?.length !== 11)
       return setNotice('La factura requiere un cliente con RUC');
     if (Math.abs(paid - total) > 0.01) return setNotice('Los pagos deben coincidir con el total');
+    for (const payment of payments) {
+      const method = context?.methods.find((x) => String(x.id) === payment.methodId);
+      if (!method) return setNotice('Selecciona un método de pago válido');
+      if (!(Number(payment.amount) > 0)) return setNotice('Cada pago debe tener un importe mayor que cero');
+      if (method.requiresReference && !payment.reference.trim())
+        return setNotice(`Ingresa la referencia de la operación para ${method.name}`);
+      if (payment.lastFourDigits && !/^\d{4}$/.test(payment.lastFourDigits))
+        return setNotice('Los últimos 4 dígitos de la tarjeta deben ser numéricos');
+    }
     setBusy(true);
     try {
       const result = await apiFetch<{ data: { id: string; voucherNumber: string } }>('/sales', {
@@ -197,7 +225,9 @@ export function PosPanel() {
           payments: payments.map((x) => ({
             paymentMethodId: Number(x.methodId),
             amount: Number(x.amount),
-            reference: x.reference || undefined,
+            reference: x.reference.trim() || undefined,
+            financialInstitution: x.financialInstitution.trim() || undefined,
+            lastFourDigits: x.lastFourDigits || undefined,
           })),
         }),
       });
@@ -437,34 +467,90 @@ export function PosPanel() {
               + Agregar
             </button>
           </div>
-          {payments.map((p, i) => (
-            <div className="payment-row" key={i}>
-              <select
-                value={p.methodId}
-                onChange={(e) =>
-                  setPayments((x) => x.map((y, j) => (j === i ? { ...y, methodId: e.target.value } : y)))
-                }
-              >
-                {context?.methods.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.name}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={p.amount}
-                onChange={(e) =>
-                  setPayments((x) =>
-                    x.map((y, j) => (j === i ? { ...y, amount: e.target.valueAsNumber } : y)),
-                  )
-                }
-              />
-              <button onClick={() => setPayments((x) => x.filter((_, j) => j !== i))}>×</button>
-            </div>
-          ))}
+          {payments.map((p, i) => {
+            const method = context?.methods.find((x) => String(x.id) === p.methodId);
+            const showBank = method && ['TARJETA', 'TRANSFERENCIA', 'DEPOSITO'].includes(method.type);
+            return (
+              <div className="payment-row" key={i}>
+                <select
+                  value={p.methodId}
+                  onChange={(e) =>
+                    setPayments((x) => x.map((y, j) => (j === i ? { ...y, methodId: e.target.value } : y)))
+                  }
+                >
+                  {context?.methods.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  aria-label="Importe del pago"
+                  type="number"
+                  min="0"
+                  step="0.01"
+                  value={p.amount}
+                  onChange={(e) =>
+                    setPayments((x) =>
+                      x.map((y, j) => (j === i ? { ...y, amount: e.target.valueAsNumber } : y)),
+                    )
+                  }
+                />
+                <button
+                  type="button"
+                  aria-label="Quitar pago"
+                  onClick={() => setPayments((x) => x.filter((_, j) => j !== i))}
+                >
+                  ×
+                </button>
+                {method?.requiresReference && (
+                  <input
+                    className="payment-reference"
+                    aria-label="Referencia de la operación"
+                    placeholder="N.° de operación / voucher"
+                    maxLength={100}
+                    value={p.reference}
+                    onChange={(e) =>
+                      setPayments((x) => x.map((y, j) => (j === i ? { ...y, reference: e.target.value } : y)))
+                    }
+                  />
+                )}
+                {showBank && (
+                  <input
+                    className="payment-bank"
+                    aria-label="Entidad financiera"
+                    placeholder="Entidad financiera (opcional)"
+                    maxLength={100}
+                    value={p.financialInstitution}
+                    onChange={(e) =>
+                      setPayments((x) =>
+                        x.map((y, j) => (j === i ? { ...y, financialInstitution: e.target.value } : y)),
+                      )
+                    }
+                  />
+                )}
+                {method?.type === 'TARJETA' && (
+                  <input
+                    className="payment-digits"
+                    aria-label="Últimos cuatro dígitos"
+                    placeholder="Últimos 4"
+                    inputMode="numeric"
+                    maxLength={4}
+                    value={p.lastFourDigits}
+                    onChange={(e) =>
+                      setPayments((x) =>
+                        x.map((y, j) =>
+                          j === i
+                            ? { ...y, lastFourDigits: e.target.value.replace(/\D/g, '').slice(0, 4) }
+                            : y,
+                        ),
+                      )
+                    }
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
         <button className="sell-button" disabled={busy || !cart.length} onClick={sell}>
           {busy ? 'Procesando…' : `Cobrar S/ ${total.toFixed(2)}`}
