@@ -3,6 +3,8 @@
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+const API = process.env.NEXT_PUBLIC_API_URL ?? '/api/v1';
+
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState('');
@@ -14,7 +16,7 @@ export function LoginForm() {
     setError('');
     const data = new FormData(event.currentTarget);
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/login`, {
+      const response = await fetch(`${API}/auth/login`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'content-type': 'application/json' },

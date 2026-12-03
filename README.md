@@ -40,7 +40,7 @@ La interfaz principal está disponible bajo `/dashboard`. El entorno de GitHub C
 - `apps/api`: API REST NestJS organizada por módulos y capas.
 - `packages/contracts`: esquemas Zod y tipos compartidos.
 - `packages/ui`: elementos visuales compartidos.
-- `database/migrations`: migraciones SQL versionadas `0001`–`0013`.
+- `database/migrations`: migraciones SQL versionadas `0001`–`0014`.
 - `database/tests`: pruebas smoke y contratos PostgreSQL.
 - `database/init`: inicialización automática del contenedor PostgreSQL.
 - `infrastructure/scripts`: reset, migraciones y pruebas SQL.
@@ -106,6 +106,12 @@ El seeder crea o reutiliza categorías, marcas, ocho productos, presentaciones, 
 
 La compra y la venta usan claves de idempotencia fijas, por lo que volver a ejecutar el comando no duplica esos documentos. Los productos, clientes y demás catálogos se buscan por sus códigos antes de crearse. El comando está pensado solo para desarrollo y queda bloqueado con `NODE_ENV=production` salvo que se defina `SEED_DEMO_ALLOW=1`.
 
+## Despliegue
+
+El frontend Next.js se puede desplegar en Vercel seleccionando `apps/web` como **Root Directory**. La API NestJS se despliega como contenedor en un servicio como Render, Railway, Fly.io o un VPS, y PostgreSQL debe ser una base administrada o un servidor accesible.
+
+La configuración de Vercel está en `apps/web/vercel.json`. Las variables necesarias son `API_URL` (URL pública de la API, sin `/api/v1`) y `NEXT_PUBLIC_API_URL=/api/v1`. Consulta la guía completa en [`docs/deployment-vercel.md`](docs/deployment-vercel.md).
+
 ## Validación
 
 ```bash
@@ -119,7 +125,7 @@ pnpm --filter @abarrotes/web build
 Validación registrada del estado actual:
 
 - PostgreSQL 16: disponible y comprobado.
-- Migraciones `0001`–`0013`: ejecutadas desde una base limpia.
+- Migraciones `0001`–`0013`: ejecutadas desde una base limpia. La `0014` corrige el bloqueo de existencias en ventas y queda cubierta por la validación de `db:test` al ejecutarse en un entorno con Docker.
 - Pruebas SQL smoke y contratos: aprobadas.
 - Contracts y API: compilan.
 - API: 21 suites y 48 pruebas aprobadas.
