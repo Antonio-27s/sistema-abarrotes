@@ -7,6 +7,8 @@ COPY packages/contracts/package.json packages/contracts/package.json
 RUN pnpm install --filter @abarrotes/api... --frozen-lockfile=false
 COPY apps/api apps/api
 COPY packages/contracts packages/contracts
-RUN pnpm --filter @abarrotes/contracts build && pnpm --filter @abarrotes/api build
+RUN pnpm --filter @abarrotes/contracts build \
+  && pnpm --filter @abarrotes/api prisma:generate \
+  && pnpm --filter @abarrotes/api build
 EXPOSE 3001
 CMD ["pnpm", "--filter", "@abarrotes/api", "start:prod"]

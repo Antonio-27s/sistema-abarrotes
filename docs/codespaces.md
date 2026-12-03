@@ -48,7 +48,7 @@ pnpm --filter @abarrotes/api test -- --runInBand
 pnpm --filter @abarrotes/web build
 ```
 
-`pnpm db:test` crea PostgreSQL 16 temporal, aplica las migraciones `0001`–`0013`, ejecuta las pruebas SQL una sola vez y elimina el entorno temporal.
+`pnpm db:test` crea PostgreSQL 16 temporal, aplica las migraciones `0001`–`0014`, ejecuta las pruebas SQL una sola vez y elimina el entorno temporal.
 
 ## Operación de servicios
 
