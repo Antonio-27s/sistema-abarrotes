@@ -110,7 +110,7 @@ La compra y la venta usan claves de idempotencia fijas, por lo que volver a ejec
 
 El frontend Next.js se puede desplegar en Vercel seleccionando `apps/web` como **Root Directory**. La API NestJS se despliega como contenedor en un servicio como Render, Railway, Fly.io o un VPS, y PostgreSQL debe ser una base administrada o un servidor accesible.
 
-La configuración de Vercel está en `apps/web/vercel.json`. Las variables necesarias son `API_URL` (URL pública de la API, sin `/api/v1`) y `NEXT_PUBLIC_API_URL=/api/v1`. Consulta la guía completa en [`docs/deployment-vercel.md`](docs/deployment-vercel.md).
+La configuración de Vercel está en `apps/web/vercel.json`. Las variables necesarias son `API_URL` (URL pública de la API, sin `/api/v1`) y `NEXT_PUBLIC_API_URL=/api/v1`. El recorrido consolidado de Codespaces, PC local, GitHub, Render y Vercel está en [`docs/deployment-vercel.md`](docs/deployment-vercel.md).
 
 ## Validación
 
