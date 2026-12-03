@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Role = { id: string; codigo: string; nombre: string };
 type User = {
@@ -29,7 +29,7 @@ export function UsersPanel() {
       setUsers(u.data);
       setRoles(r.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'UsersPanel'));
     }
   }, [branch]);
   useEffect(() => {
@@ -56,7 +56,7 @@ export function UsersPanel() {
       setNotice('Usuario creado correctamente');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'UsersPanel'));
     } finally {
       setBusy(false);
     }
@@ -70,7 +70,7 @@ export function UsersPanel() {
       });
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'UsersPanel'));
     }
   }
   return (

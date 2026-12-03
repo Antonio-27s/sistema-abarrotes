@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Warehouse = { id: string; codigo: string; nombre: string; activo: boolean };
 type Stock = {
@@ -35,7 +35,7 @@ export function InventoryPanel() {
       setWarehouses(w.data);
       setStock(s.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'InventoryPanel'));
     }
   }, [branch, warehouse]);
   useEffect(() => {
@@ -62,7 +62,7 @@ export function InventoryPanel() {
       setNotice('Ajuste registrado');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'InventoryPanel'));
     }
   }
   async function addWarehouse() {
@@ -78,7 +78,7 @@ export function InventoryPanel() {
       });
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'InventoryPanel'));
     }
   }
   const value = stock.reduce((a, x) => a + Number(x.stockValue), 0);

@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Company = {
   id: string;
@@ -56,7 +56,7 @@ export function ConfigurationPanel() {
         setBranches(result.data);
       }
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'No se pudo cargar');
+      setNotice(reportError(e, 'ConfigurationPanel', 'No se pudo cargar'));
     }
   }, [activeBranch]);
   useEffect(() => {
@@ -74,7 +74,7 @@ export function ConfigurationPanel() {
       setNotice('Datos de empresa guardados');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'ConfigurationPanel'));
     } finally {
       setBusy(false);
     }
@@ -97,7 +97,7 @@ export function ConfigurationPanel() {
       setNotice('Sucursal guardada');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'ConfigurationPanel'));
     } finally {
       setBusy(false);
     }

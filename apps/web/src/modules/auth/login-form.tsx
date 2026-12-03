@@ -2,8 +2,7 @@
 
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
-
-const API = process.env.NEXT_PUBLIC_API_URL ?? '/api/v1';
+import { apiFetch, reportError } from '../../lib/api-client';
 
 export function LoginForm() {
   const router = useRouter();
@@ -16,18 +15,18 @@ export function LoginForm() {
     setError('');
     const data = new FormData(event.currentTarget);
     try {
-      const response = await fetch(`${API}/auth/login`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ identifier: data.get('identifier'), password: data.get('password') }),
-      });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body?.error?.message ?? 'No se pudo iniciar sesión');
+      const body = await apiFetch<{ data: { accessToken: string } }>(
+        '/auth/login',
+        {
+          method: 'POST',
+          body: JSON.stringify({ identifier: data.get('identifier'), password: data.get('password') }),
+        },
+        false,
+      );
       sessionStorage.setItem('access_token', body.data.accessToken);
       router.push('/dashboard');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Error inesperado');
+      setError(reportError(e, 'LoginForm.submit', 'No se pudo iniciar sesión'));
     } finally {
       setLoading(false);
     }

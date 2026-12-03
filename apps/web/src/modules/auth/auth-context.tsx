@@ -1,7 +1,7 @@
 'use client';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { apiFetch, clearSession } from '../../lib/api-client';
+import { apiFetch, clearSession, reportError } from '../../lib/api-client';
 type Branch = { id: string | number; code: string; name: string };
 type Profile = { id: string | number; username: string; name: string; roles: string[]; branches: Branch[] };
 type Context = {
@@ -29,7 +29,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setBranchState(selected);
         }
       })
-      .catch(() => {
+      .catch((e) => {
+        reportError(e, 'AuthContext.loadProfile');
         if (pathname != '/login') router.replace('/login');
       })
       .finally(() => setLoading(false));

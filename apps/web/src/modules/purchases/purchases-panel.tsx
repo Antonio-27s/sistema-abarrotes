@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Purchase = {
   id: string;
@@ -55,7 +55,7 @@ export function PurchasesPanel() {
       setProducts(pr.data);
       setWarehouses(w.data);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'PurchasesPanel'));
     }
   }, [branch]);
   useEffect(() => {
@@ -102,7 +102,7 @@ export function PurchasesPanel() {
       setNotice('Compra registrada e inventario actualizado');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'PurchasesPanel'));
     }
   }
   async function cancel(item: Purchase) {
@@ -112,7 +112,7 @@ export function PurchasesPanel() {
       await apiFetch(`/purchases/${item.id}/cancel`, { method: 'POST', body: JSON.stringify({ reason }) });
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'PurchasesPanel'));
     }
   }
   return (

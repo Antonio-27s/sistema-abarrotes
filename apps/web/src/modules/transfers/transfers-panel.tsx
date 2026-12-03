@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
-import { apiBlob, apiFetch } from '../../lib/api-client';
+import { apiBlob, apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type T = {
   uuid: string;
@@ -110,7 +110,7 @@ export function TransfersPanel() {
       setWarehouses(c.data.warehouses);
       setProducts(c.data.products);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'TransfersPanel'));
     } finally {
       setBusy(false);
     }
@@ -125,7 +125,7 @@ export function TransfersPanel() {
       setTransit(r.data);
       setShowTransit(true);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'TransfersPanel'));
     }
   }
   function exportTransit() {
@@ -164,8 +164,12 @@ export function TransfersPanel() {
     URL.revokeObjectURL(url);
   }
   async function open(uuid: string) {
-    const r = await apiFetch<{ data: D }>(`/transfers/${uuid}`);
-    setDetail(r.data);
+    try {
+      const r = await apiFetch<{ data: D }>(`/transfers/${uuid}`);
+      setDetail(r.data);
+    } catch (e) {
+      setNotice(reportError(e, 'TransfersPanel.open'));
+    }
   }
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -177,24 +181,28 @@ export function TransfersPanel() {
       expectedDeliveryDate: expectedDate || undefined,
       items: lines.map((x) => ({ productId: Number(x.productId), quantity: Number(x.quantity) })),
     };
-    if (editing) {
-      await apiFetch(`/transfers/${editing}`, { method: 'PUT', body: JSON.stringify(payload) });
-      setNotice('Borrador actualizado');
-      setCreate(false);
-      setEditing(null);
-      await load();
-      await open(editing);
-    } else {
-      const r = await apiFetch<{ data: { uuid: string }[] }>('/transfers', {
-        method: 'POST',
-        headers: { 'idempotency-key': crypto.randomUUID() },
-        body: JSON.stringify(payload),
-      });
-      setCreate(false);
-      setLines([{ productId: '', quantity: '1' }]);
-      setNotice('Borrador creado');
-      await load();
-      if (r.data[0]?.uuid) await open(r.data[0].uuid);
+    try {
+      if (editing) {
+        await apiFetch(`/transfers/${editing}`, { method: 'PUT', body: JSON.stringify(payload) });
+        setNotice('Borrador actualizado');
+        setCreate(false);
+        setEditing(null);
+        await load();
+        await open(editing);
+      } else {
+        const r = await apiFetch<{ data: { uuid: string }[] }>('/transfers', {
+          method: 'POST',
+          headers: { 'idempotency-key': crypto.randomUUID() },
+          body: JSON.stringify(payload),
+        });
+        setCreate(false);
+        setLines([{ productId: '', quantity: '1' }]);
+        setNotice('Borrador creado');
+        await load();
+        if (r.data[0]?.uuid) await open(r.data[0].uuid);
+      }
+    } catch (e) {
+      setNotice(reportError(e, 'TransfersPanel.submit'));
     }
   }
   async function action(id: string, a: 'send' | 'cancel') {
@@ -212,7 +220,7 @@ export function TransfersPanel() {
       setNotice(a === 'send' ? 'Transferencia despachada con asignación FEFO' : 'Transferencia cancelada');
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'TransfersPanel'));
     }
   }
   function editDraft() {
@@ -236,7 +244,7 @@ export function TransfersPanel() {
       link.click();
       URL.revokeObjectURL(url);
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'TransfersPanel'));
     }
   }
   async function receive(e: FormEvent<HTMLFormElement>) {
@@ -268,7 +276,7 @@ export function TransfersPanel() {
       await open(detail.uuid);
       await load();
     } catch (e) {
-      setNotice(e instanceof Error ? e.message : 'Error');
+      setNotice(reportError(e, 'TransfersPanel'));
     }
   }
   return (

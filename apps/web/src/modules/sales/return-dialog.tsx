@@ -1,6 +1,6 @@
 'use client';
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { apiFetch } from '../../lib/api-client';
+import { apiFetch, reportError } from '../../lib/api-client';
 import { useAuth } from '../auth/auth-context';
 type Item = { id: string; description: string; quantity: number; returned: number; total: number };
 type Sale = { id: string; items: Item[] };
@@ -26,14 +26,17 @@ export function ReturnDialog({
   const [method, setMethod] = useState('');
   const [shift, setShift] = useState('');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
   useEffect(() => {
     if (!branch) return;
-    apiFetch<{ data: Context }>(`/sales/context?branchId=${branch.id}`).then((x) => {
-      setContext(x.data);
-      setSeries(x.data.series.find((s) => s.voucherType === '07')?.series ?? '');
-      setMethod(String(x.data.methods[0]?.id ?? ''));
-      setShift(String(x.data.shifts[0]?.id ?? ''));
-    });
+    apiFetch<{ data: Context }>(`/sales/context?branchId=${branch.id}`)
+      .then((x) => {
+        setContext(x.data);
+        setSeries(x.data.series.find((s) => s.voucherType === '07')?.series ?? '');
+        setMethod(String(x.data.methods[0]?.id ?? ''));
+        setShift(String(x.data.shifts[0]?.id ?? ''));
+      })
+      .catch((e) => setError(reportError(e, 'ReturnDialog.context')));
   }, [branch]);
   const amount = useMemo(
     () =>
@@ -50,6 +53,7 @@ export function ReturnDialog({
       .map((x) => ({ saleDetailId: Number(x.id), quantity: quantities[x.id] }));
     if (!items.length) return;
     setBusy(true);
+    setError('');
     try {
       await apiFetch(`/sales/${sale.id}/returns`, {
         method: 'POST',
@@ -67,6 +71,8 @@ export function ReturnDialog({
         }),
       });
       onDone();
+    } catch (e) {
+      setError(reportError(e, 'ReturnDialog.submit'));
     } finally {
       setBusy(false);
     }
@@ -83,6 +89,11 @@ export function ReturnDialog({
             ×
           </button>
         </div>
+        {error && (
+          <div className="error" role="alert">
+            {error}
+          </div>
+        )}
         <div className="table-wrap">
           <table>
             <thead>

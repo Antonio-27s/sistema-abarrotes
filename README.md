@@ -9,6 +9,7 @@ Sistema web modular para operación comercial, inventario y administración de u
 Están implementados:
 
 - Autenticación con access token, refresh token HttpOnly y contraseñas Argon2id.
+- Trazabilidad de errores con mensajes de API, `requestId`, logs estructurados y pantallas de recuperación.
 - Usuarios, roles, permisos y autorización por sucursal.
 - Empresa, sucursales y almacenes.
 - Productos, categorías, marcas, unidades y datos tributarios peruanos.
