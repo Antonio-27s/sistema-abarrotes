@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compacto móvil · Abarrotes POS</title>
+    <style>
+      :root {
+        --ink: #24202e;
+        --muted: #777180;
+        --paper: #f6f5f9;
+        --card: #fff;
+        --line: #e7e3ed;
+        --purple: #6d50b5;
+        --purple-dark: #33254f;
+        --purple-soft: #eee8fa;
+        --lime: #d6efa8;
+        --danger: #b64545;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        font-size: 14px;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .shell {
+        min-height: 100vh;
+      }
+      .sidebar {
+        display: none;
+      }
+      .topbar {
+        min-height: 68px;
+        padding: 10px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(246, 245, 249, 0.92);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--purple-dark);
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 900;
+      }
+      .brand b {
+        display: block;
+        font-size: 14px;
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .branch {
+        margin-left: auto;
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: #fff;
+        color: #5b5565;
+        font-size: 11px;
+        font-weight: 750;
+      }
+      .avatar {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--purple-soft);
+        color: var(--purple);
+        font-size: 11px;
+        font-weight: 850;
+      }
+      .back {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .content {
+        width: min(1180px, 100%);
+        margin: auto;
+        padding: 24px 22px 50px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 26px;
+        border-radius: 22px;
+        background: linear-gradient(125deg, #33254f, #6d50b5);
+        color: #fff;
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        right: -60px;
+        top: -90px;
+        border-radius: 50%;
+        background: rgba(214, 239, 168, 0.13);
+      }
+      .hero-top {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .hero small {
+        color: #d7ccec;
+        font-size: 11px;
+      }
+      .hero h1 {
+        margin: 6px 0 0;
+        font-size: 26px;
+        letter-spacing: -0.03em;
+      }
+      .date-chip {
+        padding: 7px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
+        color: #eee8fa;
+        font-size: 10px;
+        white-space: nowrap;
+      }
+      .hero-total {
+        position: relative;
+        z-index: 1;
+        margin-top: 26px;
+      }
+      .hero-total span {
+        display: block;
+        color: #d7ccec;
+        font-size: 11px;
+      }
+      .hero-total b {
+        display: block;
+        margin: 3px 0 5px;
+        font-size: 37px;
+        letter-spacing: -0.045em;
+      }
+      .hero-total em {
+        color: var(--lime);
+        font-size: 11px;
+        font-style: normal;
+        font-weight: 800;
+      }
+      .hero-button {
+        position: absolute;
+        z-index: 2;
+        right: 26px;
+        bottom: 27px;
+        min-height: 44px;
+        padding: 11px 17px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--lime);
+        color: #29331d;
+        font-weight: 850;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .quick a {
+        padding: 14px 10px;
+        display: grid;
+        justify-items: center;
+        gap: 7px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: #fff;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 750;
+      }
+      .quick .icon-box {
+        width: 37px;
+        height: 37px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--purple-soft);
+        color: var(--purple);
+      }
+      .quick a:nth-child(2) .icon-box {
+        background: #edf5df;
+        color: #5b7b2c;
+      }
+      .quick a:nth-child(3) .icon-box {
+        background: #fff0dc;
+        color: #a36a1b;
+      }
+      .quick a:nth-child(4) .icon-box {
+        background: #e5f1f5;
+        color: #357086;
+      }
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .kpi,
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--card);
+      }
+      .kpi {
+        padding: 17px;
+      }
+      .kpi small {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .kpi b {
+        display: block;
+        margin: 7px 0 3px;
+        font-size: 23px;
+        letter-spacing: -0.03em;
+      }
+      .kpi span {
+        color: #54802e;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .dashboard {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .panel {
+        min-width: 0;
+        padding: 19px;
+      }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 15px;
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 15px;
+      }
+      .panel-head a {
+        color: var(--purple);
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .sales {
+        display: grid;
+        gap: 9px;
+      }
+      .sale {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 11px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+      }
+      .sale-icon {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #f2eff6;
+        color: #6b6177;
+      }
+      .sale b {
+        display: block;
+        overflow: hidden;
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .sale small {
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .sale-price {
+        text-align: right;
+      }
+      .sale-price b {
+        font-size: 12px;
+      }
+      .sale-price span {
+        color: #4d7a29;
+        font-size: 9px;
+        font-weight: 800;
+      }
+      .stock {
+        display: grid;
+        gap: 10px;
+      }
+      .stock-item {
+        padding: 13px;
+        border-radius: 13px;
+        background: #f8f6fa;
+      }
+      .stock-item > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .stock-item b {
+        font-size: 11px;
+      }
+      .stock-item span {
+        color: var(--danger);
+        font-size: 10px;
+        font-weight: 850;
+        white-space: nowrap;
+      }
+      .stock-item small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .meter {
+        height: 5px;
+        margin-top: 10px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: #e8e2ed;
+      }
+      .meter i {
+        display: block;
+        width: var(--w);
+        height: 100%;
+        border-radius: inherit;
+        background: var(--danger);
+      }
+      .bottom-nav {
+        display: none;
+      }
+      @media (min-width: 901px) {
+        .shell {
+          display: grid;
+          grid-template-columns: 208px minmax(0, 1fr);
+        }
+        .sidebar {
+          position: sticky;
+          top: 0;
+          height: 100vh;
+          padding: 24px 14px;
+          display: flex;
+          flex-direction: column;
+          background: #fff;
+          border-right: 1px solid var(--line);
+        }
+        .sidebar .brand {
+          padding: 0 9px 27px;
+        }
+        .side-label {
+          padding: 12px 11px 7px;
+          color: #9a93a5;
+          font-size: 9px;
+          font-weight: 850;
+          letter-spacing: 0.13em;
+          text-transform: uppercase;
+        }
+        .sidebar nav {
+          display: grid;
+          gap: 4px;
+        }
+        .sidebar nav a {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-height: 42px;
+          padding: 10px 11px;
+          border-radius: 11px;
+          color: #716a7b;
+          font-size: 12px;
+          font-weight: 650;
+        }
+        .sidebar nav a.active {
+          background: var(--purple-soft);
+          color: var(--purple);
+        }
+        .sidebar .user {
+          margin-top: auto;
+          padding: 14px 10px 0;
+          border-top: 1px solid var(--line);
+        }
+        .sidebar .user b {
+          display: block;
+          font-size: 12px;
+        }
+        .sidebar .user small {
+          color: var(--muted);
+          font-size: 10px;
+        }
+        .topbar {
+          padding-left: 28px;
+          padding-right: 28px;
+        }
+      }
+      @media (max-width: 700px) {
+        body {
+          padding-bottom: 76px;
+        }
+        .topbar {
+          min-height: 61px;
+          padding: 9px 14px;
+          gap: 9px;
+        }
+        .brand small,
+        .back,
+        .branch {
+          display: none;
+        }
+        .topbar .avatar {
+          margin-left: auto;
+        }
+        .content {
+          padding: 15px 13px 30px;
+        }
+        .hero {
+          padding: 21px 18px 84px;
+          border-radius: 19px;
+        }
+        .hero h1 {
+          font-size: 22px;
+        }
+        .hero-total b {
+          font-size: 32px;
+        }
+        .hero-button {
+          right: 18px;
+          bottom: 19px;
+          left: 18px;
+          justify-content: center;
+        }
+        .date-chip {
+          display: none;
+        }
+        .quick {
+          gap: 7px;
+          margin: 11px 0;
+        }
+        .quick a {
+          padding: 11px 4px;
+          font-size: 9px;
+        }
+        .quick .icon-box {
+          width: 34px;
+          height: 34px;
+        }
+        .kpis {
+          gap: 9px;
+        }
+        .kpi {
+          padding: 15px;
+        }
+        .kpi b {
+          font-size: 21px;
+        }
+        .dashboard {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          margin-top: 10px;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .bottom-nav {
+          position: fixed;
+          inset: auto 0 0;
+          z-index: 50;
+          height: 69px;
+          padding: 7px max(10px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom))
+            max(10px, env(safe-area-inset-left));
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          align-items: center;
+          background: rgba(255, 255, 255, 0.96);
+          border-top: 1px solid var(--line);
+          backdrop-filter: blur(16px);
+        }
+        .bottom-nav a {
+          display: grid;
+          place-items: center;
+          gap: 3px;
+          color: #918a9b;
+          font-size: 8px;
+          font-weight: 750;
+        }
+        .bottom-nav a.active {
+          color: var(--purple);
+        }
+        .bottom-nav .fab {
+          width: 53px;
+          height: 53px;
+          margin: -26px auto 0;
+          place-content: center;
+          border: 5px solid var(--paper);
+          border-radius: 50%;
+          background: var(--purple);
+          color: #fff;
+          font-size: 8px;
+        }
+        .bottom-nav .fab .icon {
+          width: 21px;
+          height: 21px;
+        }
+      }
+      @media (min-width: 701px) and (max-width: 900px) {
+        .dashboard {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3Z" /></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24">
+        <circle cx="9" cy="20" r="1" />
+        <circle cx="18" cy="20" r="1" />
+        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6" />
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path d="m4 7 8-4 8 4-8 4-8-4Z" />
+        <path d="M4 7v10l8 4 8-4V7M12 11v10" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M3 5h11v12H3zM14 9h4l3 4v4h-7z" />
+        <circle cx="7" cy="19" r="2" />
+        <circle cx="18" cy="19" r="2" />
+      </symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-4-4" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></symbol>
+    </svg>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="#"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Gestión simple</small></span></a
+        >
+        <span class="side-label">Principal</span>
+        <nav>
+          <a class="active" href="#"
+            ><svg class="icon"><use href="#i-home"></use></svg>Inicio</a
+          >
+          <a href="#"
+            ><svg class="icon"><use href="#i-cart"></use></svg>Vender</a
+          >
+          <a href="#"
+            ><svg class="icon"><use href="#i-box"></use></svg>Inventario</a
+          >
+          <a href="#"
+            ><svg class="icon"><use href="#i-truck"></use></svg>Compras</a
+          >
+          <a href="#"
+            ><svg class="icon"><use href="#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <div class="user"><b>María Torres</b><small>Administradora</small></div>
+      </aside>
+
+      <div>
+        <header class="topbar">
+          <a class="brand" href="#"
+            ><span class="brand-mark">AB</span
+            ><span><b>Abarrotes</b><small>Sucursal Principal</small></span></a
+          >
+          <a class="back" href="index.html">← Propuestas</a>
+          <button class="branch">Principal ⌄</button>
+          <span class="avatar">MT</span>
+        </header>
+
+        <main class="content">
+          <section class="hero">
+            <div class="hero-top">
+              <div>
+                <small>Martes, 5 de diciembre</small>
+                <h1>Hola, María 👋</h1>
+              </div>
+              <span class="date-chip">Turno abierto · 07:58</span>
+            </div>
+            <div class="hero-total">
+              <span>VENTAS DE HOY</span><b>S/ 4,820.50</b><em>↗ 12.4% más que ayer</em>
+            </div>
+            <button class="hero-button">
+              <svg class="icon"><use href="#i-plus"></use></svg>Nueva venta
+            </button>
+          </section>
+
+          <section class="quick">
+            <a href="#"
+              ><span class="icon-box"
+                ><svg class="icon"><use href="#i-cart"></use></svg></span
+              >Vender</a
+            >
+            <a href="#"
+              ><span class="icon-box"
+                ><svg class="icon"><use href="#i-truck"></use></svg></span
+              >Recibir</a
+            >
+            <a href="#"
+              ><span class="icon-box"
+                ><svg class="icon"><use href="#i-cash"></use></svg></span
+              >Caja</a
+            >
+            <a href="#"
+              ><span class="icon-box"
+                ><svg class="icon"><use href="#i-search"></use></svg></span
+              >Buscar</a
+            >
+          </section>
+
+          <section class="kpis">
+            <article class="kpi"><small>TICKETS HOY</small><b>38</b><span>+5 vs. ayer</span></article>
+            <article class="kpi">
+              <small>SALDO EN CAJA</small><b>S/ 2,450</b><span>Turno activo</span>
+            </article>
+          </section>
+
+          <section class="dashboard">
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Ventas recientes</h2>
+                <a href="#">Ver todas →</a>
+              </div>
+              <div class="sales">
+                <div class="sale">
+                  <span class="sale-icon"
+                    ><svg class="icon"><use href="#i-cart"></use></svg></span
+                  ><span><b>B001-00428 · Cliente varios</b><small>10:42 · Efectivo</small></span
+                  ><span class="sale-price"><b>S/ 86.40</b><span>Completada</span></span>
+                </div>
+                <div class="sale">
+                  <span class="sale-icon"
+                    ><svg class="icon"><use href="#i-cart"></use></svg></span
+                  ><span><b>F001-00116 · Comercial San José</b><small>10:35 · Transferencia</small></span
+                  ><span class="sale-price"><b>S/ 428.00</b><span>Completada</span></span>
+                </div>
+                <div class="sale">
+                  <span class="sale-icon"
+                    ><svg class="icon"><use href="#i-cart"></use></svg></span
+                  ><span><b>B001-00427 · Rosa Quispe</b><small>10:18 · Tarjeta</small></span
+                  ><span class="sale-price"><b>S/ 54.90</b><span>Completada</span></span>
+                </div>
+                <div class="sale">
+                  <span class="sale-icon"
+                    ><svg class="icon"><use href="#i-cart"></use></svg></span
+                  ><span><b>NV01-00083 · Cliente varios</b><small>09:56 · Efectivo</small></span
+                  ><span class="sale-price"><b>S/ 23.50</b><span>Nota de venta</span></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h2>Stock por agotarse</h2>
+                <a href="#">Revisar →</a>
+              </div>
+              <div class="stock">
+                <div class="stock-item">
+                  <div><b>Arroz costeño 5 kg</b><span>4 und.</span></div>
+                  <small>Mínimo: 10 unidades</small>
+                  <div class="meter"><i style="--w: 32%"></i></div>
+                </div>
+                <div class="stock-item">
+                  <div><b>Leche evaporada</b><small>Vence en 12 días</small></div>
+                  <div class="meter"><i style="--w: 46%"></i></div>
+                </div>
+                <div class="stock-item">
+                  <div><b>Aceite vegetal 1 L</b><span>Sin stock</span></div>
+                  <small>Almacén mostrador</small>
+                  <div class="meter"><i style="--w: 8%"></i></div>
+                </div>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a class="active" href="#"
+        ><svg class="icon"><use href="#i-home"></use></svg>Inicio</a
+      >
+      <a href="#"
+        ><svg class="icon"><use href="#i-box"></use></svg>Stock</a
+      >
+      <a class="fab" href="#"
+        ><svg class="icon"><use href="#i-plus"></use></svg>Vender</a
+      >
+      <a href="#"
+        ><svg class="icon"><use href="#i-chart"></use></svg>Reportes</a
+      >
+      <a href="#"
+        ><svg class="icon"><use href="#i-menu"></use></svg>Más</a
+      >
+    </nav>
+  </body>
+</html>
