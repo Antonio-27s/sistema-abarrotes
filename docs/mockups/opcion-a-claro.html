@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Claro operativo · Abarrotes POS</title>
+    <title>Azul operativo · Abarrotes POS</title>
     <style>
       :root {
-        --ink: #17261f;
-        --muted: #6c7b72;
-        --green: #147353;
-        --green-2: #0c553b;
-        --green-soft: #e6f3ec;
-        --paper: #f3f6f3;
+        --ink: #10233f;
+        --muted: #64748b;
+        --green: #2563eb;
+        --green-2: #1e40af;
+        --green-soft: #e0f2fe;
+        --paper: #f5f9ff;
         --card: #fff;
-        --line: #e0e7e2;
-        --gold: #c6923d;
-        --danger: #a33b30;
+        --line: #dbeafe;
+        --gold: #38bdf8;
+        --danger: #dc2626;
         --sidebar: 238px;
       }
       * {
@@ -69,8 +69,8 @@
         padding: 25px 15px 18px;
         display: flex;
         flex-direction: column;
-        background: #103728;
-        color: #d5e5dc;
+        background: #172554;
+        color: #dbeafe;
         z-index: 40;
       }
       .brand {
@@ -86,8 +86,8 @@
         width: 40px;
         height: 40px;
         border-radius: 12px;
-        background: #d8b366;
-        color: #183328;
+        background: #38bdf8;
+        color: #0b1f3a;
         font-weight: 900;
       }
       .brand b {
@@ -95,13 +95,13 @@
         font-size: 16px;
       }
       .brand small {
-        color: #86a596;
+        color: #93c5fd;
         font-size: 10px;
       }
       .nav-label {
         display: block;
         padding: 14px 12px 7px;
-        color: #6f9481;
+        color: #60a5fa;
         font-size: 9px;
         font-weight: 850;
         letter-spacing: 0.16em;
@@ -118,7 +118,7 @@
         min-height: 43px;
         padding: 10px 12px;
         border-radius: 10px;
-        color: #aec5b8;
+        color: #bfdbfe;
         font-size: 13px;
         font-weight: 600;
       }
@@ -127,12 +127,12 @@
         color: #fff;
       }
       nav a.active {
-        background: rgba(216, 179, 102, 0.16);
+        background: rgba(56, 183, 248, 0.18);
         color: #fff;
-        box-shadow: inset 3px 0 #d8b366;
+        box-shadow: inset 3px 0 #38bdf8;
       }
       nav a.active .icon {
-        color: #e4c37c;
+        color: #7dd3fc;
       }
       .profile {
         margin-top: auto;
@@ -140,7 +140,7 @@
         border-top: 1px solid rgba(255, 255, 255, 0.1);
       }
       .profile small {
-        color: #789888;
+        color: #93c5fd;
         font-size: 10px;
       }
       .profile strong {
@@ -150,7 +150,7 @@
         font-size: 13px;
       }
       .profile span {
-        color: #9cb7a9;
+        color: #bfdbfe;
         font-size: 11px;
       }
       .main {
@@ -187,7 +187,7 @@
         padding: 10px 13px;
         border: 1px solid var(--line);
         border-radius: 11px;
-        background: #f8faf8;
+        background: #f8fbff;
         color: var(--muted);
       }
       .search input {
@@ -222,7 +222,7 @@
         border: 1px solid var(--line);
         border-radius: 10px;
         background: #fff;
-        color: #53655b;
+        color: #475569;
       }
       .icon-button i {
         position: absolute;
@@ -231,7 +231,7 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #d39234;
+        background: #38bdf8;
       }
       .avatar {
         width: 39px;
@@ -387,7 +387,7 @@
         padding: 7px 10px;
         border: 1px solid var(--line);
         border-radius: 8px;
-        color: #52635a;
+        color: #475569;
         background: #fff;
         font-size: 11px;
       }
@@ -410,7 +410,7 @@
         display: flex;
         align-items: flex-end;
         border-bottom: 1px solid var(--line);
-        background: repeating-linear-gradient(to top, transparent 0, transparent 44px, #edf1ee 45px);
+        background: repeating-linear-gradient(to top, transparent 0, transparent 44px, #eff6ff 45px);
       }
       .bar {
         width: 100%;
@@ -418,7 +418,7 @@
         height: var(--h);
         margin: auto;
         border-radius: 7px 7px 2px 2px;
-        background: #bcd9c8;
+        background: #bfdbfe;
       }
       .bar-col.today .bar {
         background: var(--green);
@@ -438,10 +438,10 @@
         padding: 13px;
         border: 1px solid var(--line);
         border-radius: 11px;
-        background: #fafcfa;
+        background: #f8fbff;
       }
       .quick a:hover {
-        border-color: #b8d4c4;
+        border-color: #93c5fd;
         background: var(--green-soft);
       }
       .quick .kpi-icon {
@@ -477,7 +477,7 @@
       }
       th {
         padding: 11px 20px;
-        background: #f7f9f7;
+        background: #f8fbff;
         color: var(--muted);
         font-size: 9px;
         letter-spacing: 0.09em;
@@ -486,7 +486,7 @@
       }
       td {
         padding: 14px 20px;
-        border-top: 1px solid #edf1ee;
+        border-top: 1px solid #eff6ff;
         font-size: 12px;
       }
       td b {
@@ -500,8 +500,8 @@
         display: inline-flex;
         padding: 5px 8px;
         border-radius: 99px;
-        background: #edf1ee;
-        color: #5d6d63;
+        background: #eff6ff;
+        color: #475569;
         font-size: 10px;
         font-weight: 800;
         white-space: nowrap;

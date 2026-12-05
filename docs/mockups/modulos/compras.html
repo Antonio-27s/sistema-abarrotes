@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compras · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="active" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en compras…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">ABASTECIMIENTO</span>
+              <h1>Compras</h1>
+              <p>Registro de compras, lotes, vencimientos y pagos parciales.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Guardar borrador</button
+              ><button class="btn primary">Registrar compra</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                Un asistente por pasos reduce errores: proveedor, productos, pago y confirmación. El resumen
+                de deuda permanece visible mientras se editan líneas.
+              </p>
+              <div class="variants">
+                <span>Recepción contra orden</span><span>Duplicar compra</span><span>Pago parcial</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric">
+              <span>COMPRAS DEL MES</span><b>S/ 18,420</b><small>24 documentos</small>
+            </article>
+            <article class="metric">
+              <span>POR PAGAR</span><b>S/ 3,120</b><small>5 proveedores</small>
+            </article>
+            <article class="metric"><span>RECEPCIONES</span><b>8</b><small>Esta semana</small></article>
+            <article class="metric"><span>PROVEEDORES</span><b>24</b><small>Activos</small></article>
+          </section>
+          <div class="stepper">
+            <div class="step done"><b>PASO 1</b>Proveedor</div>
+            <div class="step active"><b>PASO 2</b>Productos y lotes</div>
+            <div class="step"><b>PASO 3</b>Pago</div>
+            <div class="step"><b>PASO 4</b>Confirmación</div>
+          </div>
+          <section class="grid-2">
+            <div>
+              <section class="panel">
+                <div class="panel-head">
+                  <div><h2>Proveedor y documento</h2></div>
+                </div>
+                <div class="form-grid">
+                  <label class="field">Proveedor<input value="Distribuidora Norte S.A.C." /></label
+                  ><label class="field">RUC<input value="20581234567" /></label
+                  ><label class="field">Fecha<input value="05/12/2026" /></label
+                  ><label class="field">Documento<input value="F001-00218" /></label>
+                </div>
+              </section>
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Productos de la compra</h2>
+                    <p>Edición en línea con validación de fechas y costos</p>
+                  </div>
+                  <a class="link" href="#">+ Agregar línea</a>
+                </div>
+                <div class="table-wrap">
+                  <table class="medium">
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Costo</th>
+                        <th>Desc.</th>
+                        <th>Lote</th>
+                        <th>Vencimiento</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <select>
+                            <option>Leche evaporada</option>
+                          </select>
+                        </td>
+                        <td><input value="24" /></td>
+                        <td><input value="3.85" /></td>
+                        <td><input value="0.00" /></td>
+                        <td><input value="L-2408" /></td>
+                        <td><input value="12/12/2026" /></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <select>
+                            <option>Arroz costeño 5 kg</option>
+                          </select>
+                        </td>
+                        <td><input value="12" /></td>
+                        <td><input value="18.90" /></td>
+                        <td><input value="10.00" /></td>
+                        <td><input value="L-2411" /></td>
+                        <td><input value="20/01/2027" /></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <section class="panel">
+              <div class="panel-head">
+                <div><h2>Resumen y pago</h2></div>
+              </div>
+              <div class="total-line"><span>Subtotal</span><span>S/ 319.60</span></div>
+              <div class="total-line"><span>Descuentos</span><span>S/ 10.00</span></div>
+              <div class="total-line"><span>IGV</span><span>S/ 55.73</span></div>
+              <div class="total-line grand"><span>Total</span><span>S/ 365.33</span></div>
+              <hr style="border: 0; border-top: 1px solid var(--line); margin: 16px 0" />
+              <div class="form-grid">
+                <label class="field full">Pago inicial<input value="S/ 200.00" /></label>
+              </div>
+              <span class="badge warn">Saldo pendiente: S/ 165.33</span>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>

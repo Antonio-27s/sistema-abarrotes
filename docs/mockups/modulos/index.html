@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mockups por módulo · Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+    <style>
+      .catalog {
+        width: min(1220px, 100%);
+        margin: auto;
+        padding: 46px 26px 66px;
+      }
+      .catalog-hero {
+        max-width: 820px;
+      }
+      .catalog-hero h1 {
+        font-size: clamp(32px, 5vw, 51px);
+      }
+      .catalog-hero p {
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .catalog-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+      }
+      .module-section {
+        margin-top: 38px;
+      }
+      .section-head {
+        margin-bottom: 14px;
+      }
+      .section-head h2 {
+        margin: 5px 0 0;
+        font-size: 23px;
+      }
+      .module-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .module-card {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: var(--shadow);
+      }
+      .module-icon {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--blue);
+        background: var(--sky-soft);
+      }
+      .module-card h2 {
+        margin: 14px 0 6px;
+        font-size: 18px;
+      }
+      .module-card p {
+        min-height: 58px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .module-card .variants {
+        margin: 15px 0;
+      }
+      .open {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 13px;
+        border-top: 1px solid var(--line);
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 850;
+      }
+      .open .icon {
+        width: 16px;
+      }
+      .matrix {
+        margin-top: 42px;
+      }
+      @media (max-width: 1000px) {
+        .module-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .catalog {
+          padding: 30px 15px 45px;
+        }
+        .module-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .module-card p {
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="catalog">
+      <section class="catalog-hero">
+        <span class="eyebrow">Sistema completo · Datos ficticios</span>
+        <h1>Mockups para cada módulo</h1>
+        <p>
+          Propuestas de layout y variantes para operación, catálogo, analítica y administración. Todas
+          conservan la paleta azul, celeste y blanco y se adaptan a celular.
+        </p>
+        <div class="catalog-links">
+          <a class="btn secondary" href="../index.html">← Galería principal</a
+          ><a class="btn soft" href="../README.md">Ver documentación</a>
+        </div>
+      </section>
+      <section class="module-section">
+        <div class="section-head">
+          <span class="eyebrow">OPERACIÓN</span>
+          <h2>Operación</h2>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>
+            </div>
+            <h2>Punto de venta</h2>
+            <p>Carrito, búsqueda táctil, FEFO y cobro sin cambiar de pantalla.</p>
+            <div class="variants">
+              <span>Modo scanner</span><span>Cuadrícula de favoritos</span><span>Cobro en pasos</span>
+            </div>
+            <a class="open" href="pos.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>
+            </div>
+            <h2>Inventario</h2>
+            <p>Existencias por almacén con kardex contextual y alertas de reposición.</p>
+            <div class="variants">
+              <span>Mapa por almacén</span><span>Kardex lateral</span><span>Modo conteo</span>
+            </div>
+            <a class="open" href="inventario.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>
+            </div>
+            <h2>Compras</h2>
+            <p>Registro de compras, lotes, vencimientos y pagos parciales.</p>
+            <div class="variants">
+              <span>Recepción contra orden</span><span>Duplicar compra</span><span>Pago parcial</span>
+            </div>
+            <a class="open" href="compras.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>
+            </div>
+            <h2>Historial de ventas</h2>
+            <p>Búsqueda de comprobantes, detalle, impresión y devoluciones.</p>
+            <div class="variants">
+              <span>Vista ticket</span><span>Devolución guiada</span><span>Filtros guardados</span>
+            </div>
+            <a class="open" href="ventas.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>
+            </div>
+            <h2>Caja y turnos</h2>
+            <p>Apertura, movimientos, arqueo y cierre de caja.</p>
+            <div class="variants">
+              <span>Conteo ciego</span><span>Arqueo por método</span><span>Ticket de cierre</span>
+            </div>
+            <a class="open" href="caja.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section class="module-section">
+        <div class="section-head">
+          <span class="eyebrow">CATÁLOGO</span>
+          <h2>Catálogo</h2>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>
+            </div>
+            <h2>Productos</h2>
+            <p>Productos, presentaciones, precios, impuestos y controles de inventario.</p>
+            <div class="variants">
+              <span>Tarjetas con foto</span><span>Edición masiva</span><span>Impresión de etiquetas</span>
+            </div>
+            <a class="open" href="productos.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>
+            </div>
+            <h2>Lotes y vencimientos</h2>
+            <p>Lotes, vencimientos, mermas y orden de salida.</p>
+            <div class="variants">
+              <span>Calendario de vencimientos</span><span>Merma guiada</span
+              ><span>Trazabilidad por lote</span>
+            </div>
+            <a class="open" href="lotes.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>
+            </div>
+            <h2>Transferencias</h2>
+            <p>Despacho, tránsito y recepción de mercadería.</p>
+            <div class="variants">
+              <span>Timeline por documento</span><span>Recepción con diferencias</span
+              ><span>Vista por ruta</span>
+            </div>
+            <a class="open" href="transferencias.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>
+            </div>
+            <h2>Proveedores</h2>
+            <p>Contactos, compras, saldos y cuenta corriente.</p>
+            <div class="variants">
+              <span>Ranking de proveedores</span><span>Estado de cuenta</span><span>Contactos múltiples</span>
+            </div>
+            <a class="open" href="proveedores.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>
+            </div>
+            <h2>Listas de precios</h2>
+            <p>Listas, presentaciones, vigencias y márgenes.</p>
+            <div class="variants">
+              <span>Comparador de listas</span><span>Simulador de margen</span
+              ><span>Vigencias por campaña</span>
+            </div>
+            <a class="open" href="precios.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section class="module-section">
+        <div class="section-head">
+          <span class="eyebrow">ANÁLISIS</span>
+          <h2>Análisis</h2>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>
+            </div>
+            <h2>Reportes operativos</h2>
+            <p>Ventas, compras, inventario, pagos y caja.</p>
+            <div class="variants">
+              <span>Reportes guardados</span><span>Comparativo de periodos</span
+              ><span>Exportación programada</span>
+            </div>
+            <a class="open" href="reportes.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section class="module-section">
+        <div class="section-head">
+          <span class="eyebrow">ADMINISTRACIÓN</span>
+          <h2>Administración</h2>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>
+            </div>
+            <h2>Usuarios</h2>
+            <p>Usuarios, estado y roles por sucursal.</p>
+            <div class="variants">
+              <span>Matriz de accesos</span><span>Invitación por correo</span
+              ><span>Historial de sesiones</span>
+            </div>
+            <a class="open" href="usuarios.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>
+            </div>
+            <h2>Roles y permisos</h2>
+            <p>Roles, permisos y comparación de accesos.</p>
+            <div class="variants">
+              <span>Comparar roles</span><span>Clonar rol</span><span>Vista de diferencias</span>
+            </div>
+            <a class="open" href="roles.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+          <article class="module-card">
+            <div class="module-icon">
+              <svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>
+            </div>
+            <h2>Configuración</h2>
+            <p>Empresa, sucursales, almacenes, comprobantes e impuestos.</p>
+            <div class="variants">
+              <span>Asistente inicial</span><span>Series por sucursal</span
+              ><span>Vista previa de comprobante</span>
+            </div>
+            <a class="open" href="configuracion.html"
+              >Abrir mockup <svg class="icon"><use href="assets/icons.svg#i-arrow"></use></svg
+            ></a>
+          </article>
+        </div>
+      </section>
+      <section class="panel matrix">
+        <div class="panel-head">
+          <div>
+            <h2>Matriz de sugerencias</h2>
+            <p>Una recomendación principal y dos variantes por módulo</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="wide">
+            <thead>
+              <tr>
+                <th>Módulo</th>
+                <th>Recomendación</th>
+                <th>Variante A</th>
+                <th>Variante B</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>Punto de venta</b></td>
+                <td>
+                  Prioriza el escaneo, mantiene el total siempre visible y convierte el catálogo en una
+                  cuadrícula táctil.
+                </td>
+                <td>Modo scanner</td>
+                <td>Cuadrícula de favoritos</td>
+              </tr>
+              <tr>
+                <td><b>Inventario</b></td>
+                <td>Combina filtros compactos, tabla de existencias y un panel lateral de kardex.</td>
+                <td>Mapa por almacén</td>
+                <td>Kardex lateral</td>
+              </tr>
+              <tr>
+                <td><b>Compras</b></td>
+                <td>Un asistente por pasos reduce errores: proveedor, productos, pago y confirmación.</td>
+                <td>Recepción contra orden</td>
+                <td>Duplicar compra</td>
+              </tr>
+              <tr>
+                <td><b>Historial de ventas</b></td>
+                <td>
+                  Usa una vista maestro-detalle: la lista conserva filtros y posición mientras el comprobante
+                  se previsualiza al costado.
+                </td>
+                <td>Vista ticket</td>
+                <td>Devolución guiada</td>
+              </tr>
+              <tr>
+                <td><b>Caja y turnos</b></td>
+                <td>El arqueo por denominación reduce cuentas manuales.</td>
+                <td>Conteo ciego</td>
+                <td>Arqueo por método</td>
+              </tr>
+              <tr>
+                <td><b>Productos</b></td>
+                <td>
+                  Separa el catálogo de la ficha rápida: se puede buscar y editar sin perder el contexto del
+                  listado ni abrir un modal grande.
+                </td>
+                <td>Tarjetas con foto</td>
+                <td>Edición masiva</td>
+              </tr>
+              <tr>
+                <td><b>Lotes y vencimientos</b></td>
+                <td>
+                  Las tarjetas tipo semáforo destacan vencimientos y el panel FEFO explica qué lote se
+                  descontará antes de vender.
+                </td>
+                <td>Calendario de vencimientos</td>
+                <td>Merma guiada</td>
+              </tr>
+              <tr>
+                <td><b>Transferencias</b></td>
+                <td>Un tablero por estado permite ver rápidamente qué requiere despacho o recepción.</td>
+                <td>Timeline por documento</td>
+                <td>Recepción con diferencias</td>
+              </tr>
+              <tr>
+                <td><b>Proveedores</b></td>
+                <td>
+                  El directorio se complementa con una cuenta corriente lateral para consultar deuda, compras
+                  y pagos sin cambiar de pantalla.
+                </td>
+                <td>Ranking de proveedores</td>
+                <td>Estado de cuenta</td>
+              </tr>
+              <tr>
+                <td><b>Listas de precios</b></td>
+                <td>
+                  La edición en línea permite comparar listas y ver el margen al instante; el simulador evita
+                  publicar precios por debajo del objetivo.
+                </td>
+                <td>Comparador de listas</td>
+                <td>Simulador de margen</td>
+              </tr>
+              <tr>
+                <td><b>Reportes operativos</b></td>
+                <td>Organiza los reportes como widgets con filtros globales.</td>
+                <td>Reportes guardados</td>
+                <td>Comparativo de periodos</td>
+              </tr>
+              <tr>
+                <td><b>Usuarios</b></td>
+                <td>
+                  La lista se mantiene simple y el editor lateral explica qué permisos otorga el rol en la
+                  sucursal activa.
+                </td>
+                <td>Matriz de accesos</td>
+                <td>Invitación por correo</td>
+              </tr>
+              <tr>
+                <td><b>Roles y permisos</b></td>
+                <td>La matriz permite auditar permisos por rol sin abrir cada registro.</td>
+                <td>Comparar roles</td>
+                <td>Clonar rol</td>
+              </tr>
+              <tr>
+                <td><b>Configuración</b></td>
+                <td>
+                  La navegación por secciones evita formularios interminables; una lista de verificación
+                  muestra qué falta para operar.
+                </td>
+                <td>Asistente inicial</td>
+                <td>Series por sucursal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

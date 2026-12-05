@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caja y turnos · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="active" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en caja y turnos…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">CONTROL DE EFECTIVO</span>
+              <h1>Caja y turnos</h1>
+              <p>Apertura, movimientos, arqueo y cierre de caja.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Registrar movimiento</button
+              ><button class="btn primary">Cerrar turno</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                El arqueo por denominación reduce cuentas manuales. Una línea de tiempo explica cada
+                movimiento antes de confirmar el cierre.
+              </p>
+              <div class="variants">
+                <span>Conteo ciego</span><span>Arqueo por método</span><span>Ticket de cierre</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric">
+              <span>SALDO ACTUAL</span><b>S/ 2,450.00</b><small>Caja 01</small>
+            </article>
+            <article class="metric">
+              <span>INGRESOS</span><b>S/ 3,200</b><small>33 movimientos</small>
+            </article>
+            <article class="metric"><span>EGRESOS</span><b>S/ 750</b><small>2 movimientos</small></article>
+            <article class="metric"><span>TURNO</span><b>07:58</b><small>Abierto</small></article>
+          </section>
+          <section class="grid-2">
+            <div>
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Arqueo por denominación</h2>
+                    <p>Conteo físico del efectivo</p>
+                  </div>
+                  <a class="link" href="#">Calcular diferencia</a>
+                </div>
+                <div class="cash-count">
+                  <label class="field">S/ 200<input value="3" /></label
+                  ><label class="field">S/ 100<input value="8" /></label
+                  ><label class="field">S/ 50<input value="6" /></label
+                  ><label class="field">S/ 20<input value="11" /></label
+                  ><label class="field">S/ 10<input value="9" /></label
+                  ><label class="field">Monedas<input value="46.00" /></label>
+                </div>
+                <div class="total-line grand"><span>Total contado</span><span>S/ 2,450.00</span></div>
+              </section>
+            </div>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Movimientos del turno</h2>
+                  <p>Trazabilidad completa</p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div class="event">
+                  <b>Apertura de caja</b><small>07:58 · María Torres</small>
+                  <p>Fondo inicial: S/ 300.00</p>
+                </div>
+                <div class="event">
+                  <b>Ventas en efectivo</b><small>Hasta las 11:30</small>
+                  <p>32 operaciones · S/ 2,860.00</p>
+                </div>
+                <div class="event">
+                  <b>Retiro para depósito</b><small>11:45 · Autorizado por administración</small>
+                  <p>− S/ 710.00</p>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>

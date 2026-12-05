@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transferencias · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="active" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en transferencias…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">MOVIMIENTOS ENTRE ALMACENES</span>
+              <h1>Transferencias</h1>
+              <p>Despacho, tránsito y recepción de mercadería.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Exportar</button
+              ><button class="btn primary">Nueva transferencia</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                Un tablero por estado permite ver rápidamente qué requiere despacho o recepción. Cada tarjeta
+                muestra origen, destino y diferencias.
+              </p>
+              <div class="variants">
+                <span>Timeline por documento</span><span>Recepción con diferencias</span
+                ><span>Vista por ruta</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric"><span>EN TRÁNSITO</span><b>5</b><small>Entre almacenes</small></article>
+            <article class="metric">
+              <span>POR RECIBIR</span><b>3</b><small>Requieren confirmación</small>
+            </article>
+            <article class="metric"><span>RECIBIDAS</span><b>18</b><small>Este mes</small></article>
+            <article class="metric">
+              <span>OBSERVADAS</span><b>1</b><small>Diferencia de cantidad</small>
+            </article>
+          </section>
+          <section class="kanban">
+            <div class="kanban-col">
+              <h3>Preparación<span>2</span></h3>
+              <article class="kanban-card">
+                <b>TR-00044</b>
+                <div class="route">Principal → Mostrador</div>
+                <small>8 líneas · Hoy 11:20</small>
+              </article>
+              <article class="kanban-card">
+                <b>TR-00045</b>
+                <div class="route">Secundario → Principal</div>
+                <small>3 líneas · Hoy 12:05</small>
+              </article>
+            </div>
+            <div class="kanban-col">
+              <h3>En tránsito<span>2</span></h3>
+              <article class="kanban-card">
+                <b>TR-00042</b>
+                <div class="route">Principal → Secundario</div>
+                <small>12 líneas · Despachada 09:10</small>
+              </article>
+              <article class="kanban-card">
+                <b>TR-00043</b>
+                <div class="route">Mostrador → Principal</div>
+                <small>5 líneas · Despachada 10:30</small>
+              </article>
+            </div>
+            <div class="kanban-col">
+              <h3>Recibidas<span>2</span></h3>
+              <article class="kanban-card">
+                <b>TR-00041</b>
+                <div class="route">Principal → Mostrador</div>
+                <small>Recibida sin diferencias</small>
+              </article>
+              <article class="kanban-card">
+                <b>TR-00040</b>
+                <div class="route">Secundario → Mostrador</div>
+                <small>Recibida con observación</small>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>
