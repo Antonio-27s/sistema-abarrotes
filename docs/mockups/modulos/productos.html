@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Productos · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="active" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en productos…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">CATÁLOGO</span>
+              <h1>Productos</h1>
+              <p>Productos, presentaciones, precios, impuestos y controles de inventario.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Importar</button
+              ><button class="btn primary">Nuevo producto</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                Separa el catálogo de la ficha rápida: se puede buscar y editar sin perder el contexto del
+                listado ni abrir un modal grande.
+              </p>
+              <div class="variants">
+                <span>Tarjetas con foto</span><span>Edición masiva</span><span>Impresión de etiquetas</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric">
+              <span>PRODUCTOS ACTIVOS</span><b>248</b><small>18 categorías</small>
+            </article>
+            <article class="metric">
+              <span>BAJO STOCK</span><b>12</b><small>Reposición sugerida</small>
+            </article>
+            <article class="metric"><span>SIN PRECIO</span><b>5</b><small>Revisar catálogo</small></article>
+            <article class="metric">
+              <span>PRESENTACIONES</span><b>36</b><small>Unidades y packs</small>
+            </article>
+          </section>
+          <div class="filters">
+            <input value="Buscar por nombre, SKU o código de barras…" /><select>
+              <option>Todas las categorías</option></select
+            ><select>
+              <option>Todos los estados</option>
+            </select>
+          </div>
+          <section class="grid-2">
+            <div>
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Catálogo</h2>
+                    <p>248 productos · edición sin salir del listado</p>
+                  </div>
+                  <a class="link" href="#">Nuevo producto</a>
+                </div>
+                <div class="table-wrap">
+                  <table class="wide">
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b>Arroz costeño 5 kg</b><small>A-001 · 775000000001</small></td>
+                        <td>Abarrotes</td>
+                        <td>S/ 22.90</td>
+                        <td>4 und.</td>
+                        <td><span class="badge warn">Bajo stock</span></td>
+                        <td><a class="link" href="#">Editar</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Aceite vegetal 1 L</b><small>A-014 · 775000000014</small></td>
+                        <td>Abarrotes</td>
+                        <td>S/ 11.50</td>
+                        <td>0 und.</td>
+                        <td><span class="badge danger">Sin stock</span></td>
+                        <td><a class="link" href="#">Editar</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Leche evaporada</b><small>L-220 · 775000000220</small></td>
+                        <td>Lácteos</td>
+                        <td>S/ 4.80</td>
+                        <td>126 und.</td>
+                        <td><span class="badge ok">Activo</span></td>
+                        <td><a class="link" href="#">Editar</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Atún filete 170 g</b><small>A-087 · 775000000087</small></td>
+                        <td>Conservas</td>
+                        <td>S/ 6.90</td>
+                        <td>64 und.</td>
+                        <td><span class="badge ok">Activo</span></td>
+                        <td><a class="link" href="#">Editar</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Café molido 250 g</b><small>C-031 · 775000000031</small></td>
+                        <td>Desayuno</td>
+                        <td>S/ 14.90</td>
+                        <td>18 und.</td>
+                        <td><span class="badge ok">Activo</span></td>
+                        <td><a class="link" href="#">Editar</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Ficha rápida</h2>
+                  <p>Producto seleccionado</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="field full">Nombre<input value="Leche evaporada" /></label
+                ><label class="field">SKU<input value="L-220" /></label
+                ><label class="field">Precio<input value="4.80" /></label
+                ><label class="field">Categoría<input value="Lácteos" /></label
+                ><label class="field">Stock mínimo<input value="48" /></label
+                ><label class="field">Control de lote<span class="switch on"></span></label>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>

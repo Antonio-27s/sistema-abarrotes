@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Historial de ventas · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="active" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en historial de ventas…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">COMPROBANTES</span>
+              <h1>Historial de ventas</h1>
+              <p>Búsqueda de comprobantes, detalle, impresión y devoluciones.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Exportar CSV</button
+              ><button class="btn primary">Nueva venta</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                Usa una vista maestro-detalle: la lista conserva filtros y posición mientras el comprobante se
+                previsualiza al costado.
+              </p>
+              <div class="variants">
+                <span>Vista ticket</span><span>Devolución guiada</span><span>Filtros guardados</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric"><span>VENTAS DE HOY</span><b>38</b><small>+5 vs. ayer</small></article>
+            <article class="metric">
+              <span>TOTAL COBRADO</span><b>S/ 4,820.50</b><small>Incluye IGV</small>
+            </article>
+            <article class="metric">
+              <span>ANULADAS</span><b>1</b><small>Con motivo registrado</small>
+            </article>
+            <article class="metric">
+              <span>TICKET PROMEDIO</span><b>S/ 126.86</b><small>Sin variación</small>
+            </article>
+          </section>
+          <div class="filters">
+            <input value="Buscar por número, cliente o documento…" /><select>
+              <option>Hoy</option></select
+            ><select>
+              <option>Todos los estados</option>
+            </select>
+          </div>
+          <section class="grid-2">
+            <div>
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Comprobantes</h2>
+                    <p>Selecciona una fila para ver el detalle</p>
+                  </div>
+                  <a class="link" href="#">Exportar CSV</a>
+                </div>
+                <div class="table-wrap">
+                  <table class="medium">
+                    <thead>
+                      <tr>
+                        <th>Documento</th>
+                        <th>Cliente</th>
+                        <th>Pago</th>
+                        <th>Estado</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b>B001-00428</b><small>10:42</small></td>
+                        <td>Cliente varios</td>
+                        <td>Efectivo</td>
+                        <td><span class="badge ok">Completada</span></td>
+                        <td><span class="amount">S/ 86.40</span></td>
+                      </tr>
+                      <tr>
+                        <td><b>F001-00116</b><small>10:35</small></td>
+                        <td>Comercial San José</td>
+                        <td>Transferencia</td>
+                        <td><span class="badge ok">Completada</span></td>
+                        <td><span class="amount">S/ 428.00</span></td>
+                      </tr>
+                      <tr>
+                        <td><b>B001-00427</b><small>10:18</small></td>
+                        <td>Rosa Quispe</td>
+                        <td>Tarjeta</td>
+                        <td><span class="badge ok">Completada</span></td>
+                        <td><span class="amount">S/ 54.90</span></td>
+                      </tr>
+                      <tr>
+                        <td><b>B001-00426</b><small>09:58</small></td>
+                        <td>Cliente varios</td>
+                        <td>Efectivo</td>
+                        <td><span class="badge danger">Anulada</span></td>
+                        <td><span class="amount">S/ 32.00</span></td>
+                      </tr>
+                      <tr>
+                        <td><b>NV01-00083</b><small>09:56</small></td>
+                        <td>Cliente varios</td>
+                        <td>Efectivo</td>
+                        <td><span class="badge neutral">Nota de venta</span></td>
+                        <td><span class="amount">S/ 23.50</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Vista previa</h2>
+                  <p>Documento seleccionado</p>
+                </div>
+                <a class="link" href="#">Imprimir</a>
+              </div>
+              <div class="receipt">
+                <h3>ABARROTES POS</h3>
+                <p>Av. Los Abarrotes 123 · RUC 20123456789</p>
+                <p>BOLETA B001-00428</p>
+                <hr />
+                <div class="line"><span>Arroz costeño x2</span><span>45.80</span></div>
+                <div class="line"><span>Aceite vegetal x1</span><span>11.50</span></div>
+                <div class="line"><span>Leche x6</span><span>28.80</span></div>
+                <hr />
+                <div class="line"><span>Subtotal</span><span>73.22</span></div>
+                <div class="line"><span>IGV</span><span>13.18</span></div>
+                <div class="line grand"><span>TOTAL</span><span>S/ 86.40</span></div>
+                <hr />
+                <p>Gracias por su compra</p>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>

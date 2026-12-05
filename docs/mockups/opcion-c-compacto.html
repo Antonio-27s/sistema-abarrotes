@@ -3,19 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Compacto móvil · Abarrotes POS</title>
+    <title>Celeste móvil · Abarrotes POS</title>
     <style>
       :root {
-        --ink: #24202e;
-        --muted: #777180;
-        --paper: #f6f5f9;
+        --ink: #10233f;
+        --muted: #64748b;
+        --paper: #f5f9ff;
         --card: #fff;
-        --line: #e7e3ed;
-        --purple: #6d50b5;
-        --purple-dark: #33254f;
-        --purple-soft: #eee8fa;
-        --lime: #d6efa8;
-        --danger: #b64545;
+        --line: #dbeafe;
+        --purple: #2563eb;
+        --purple-dark: #1e3a8a;
+        --purple-soft: #e0f2fe;
+        --lime: #bae6fd;
+        --danger: #dc2626;
       }
       * {
         box-sizing: border-box;
@@ -65,7 +65,7 @@
         position: sticky;
         top: 0;
         z-index: 30;
-        background: rgba(246, 245, 249, 0.92);
+        background: rgba(245, 249, 255, 0.92);
         border-bottom: 1px solid var(--line);
         backdrop-filter: blur(14px);
       }
@@ -100,7 +100,7 @@
         border: 1px solid var(--line);
         border-radius: 99px;
         background: #fff;
-        color: #5b5565;
+        color: #475569;
         font-size: 11px;
         font-weight: 750;
       }
@@ -129,7 +129,7 @@
         overflow: hidden;
         padding: 26px;
         border-radius: 22px;
-        background: linear-gradient(125deg, #33254f, #6d50b5);
+        background: linear-gradient(125deg, #172554, #1d4ed8 62%, #38bdf8);
         color: #fff;
       }
       .hero::after {
@@ -140,7 +140,7 @@
         right: -60px;
         top: -90px;
         border-radius: 50%;
-        background: rgba(214, 239, 168, 0.13);
+        background: rgba(186, 230, 253, 0.18);
       }
       .hero-top {
         position: relative;
@@ -151,7 +151,7 @@
         gap: 16px;
       }
       .hero small {
-        color: #d7ccec;
+        color: #dbeafe;
         font-size: 11px;
       }
       .hero h1 {
@@ -163,7 +163,7 @@
         padding: 7px 10px;
         border: 1px solid rgba(255, 255, 255, 0.2);
         border-radius: 99px;
-        color: #eee8fa;
+        color: #e0f2fe;
         font-size: 10px;
         white-space: nowrap;
       }
@@ -174,7 +174,7 @@
       }
       .hero-total span {
         display: block;
-        color: #d7ccec;
+        color: #dbeafe;
         font-size: 11px;
       }
       .hero-total b {
@@ -202,7 +202,7 @@
         border: 0;
         border-radius: 12px;
         background: var(--lime);
-        color: #29331d;
+        color: #082f49;
         font-weight: 850;
       }
       .quick {
@@ -233,16 +233,16 @@
         color: var(--purple);
       }
       .quick a:nth-child(2) .icon-box {
-        background: #edf5df;
-        color: #5b7b2c;
+        background: #e0f2fe;
+        color: #0369a1;
       }
       .quick a:nth-child(3) .icon-box {
-        background: #fff0dc;
-        color: #a36a1b;
+        background: #eff6ff;
+        color: #1d4ed8;
       }
       .quick a:nth-child(4) .icon-box {
-        background: #e5f1f5;
-        color: #357086;
+        background: #ecfeff;
+        color: #0284c7;
       }
       .kpis {
         display: grid;
@@ -270,7 +270,7 @@
         letter-spacing: -0.03em;
       }
       .kpi span {
-        color: #54802e;
+        color: #2563eb;
         font-size: 10px;
         font-weight: 800;
       }
@@ -319,8 +319,8 @@
         display: grid;
         place-items: center;
         border-radius: 12px;
-        background: #f2eff6;
-        color: #6b6177;
+        background: #eff6ff;
+        color: #2563eb;
       }
       .sale b {
         display: block;
@@ -340,7 +340,7 @@
         font-size: 12px;
       }
       .sale-price span {
-        color: #4d7a29;
+        color: #2563eb;
         font-size: 9px;
         font-weight: 800;
       }
@@ -351,7 +351,7 @@
       .stock-item {
         padding: 13px;
         border-radius: 13px;
-        background: #f8f6fa;
+        background: #f8fbff;
       }
       .stock-item > div {
         display: flex;
@@ -378,7 +378,7 @@
         margin-top: 10px;
         overflow: hidden;
         border-radius: 99px;
-        background: #e8e2ed;
+        background: #dbeafe;
       }
       .meter i {
         display: block;
@@ -410,7 +410,7 @@
         }
         .side-label {
           padding: 12px 11px 7px;
-          color: #9a93a5;
+          color: #94a3b8;
           font-size: 9px;
           font-weight: 850;
           letter-spacing: 0.13em;
@@ -427,7 +427,7 @@
           min-height: 42px;
           padding: 10px 11px;
           border-radius: 11px;
-          color: #716a7b;
+          color: #64748b;
           font-size: 12px;
           font-weight: 650;
         }
@@ -539,7 +539,7 @@
           display: grid;
           place-items: center;
           gap: 3px;
-          color: #918a9b;
+          color: #94a3b8;
           font-size: 8px;
           font-weight: 750;
         }

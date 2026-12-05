@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lotes y vencimientos · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="active" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en lotes y vencimientos…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">TRAZABILIDAD FEFO</span>
+              <h1>Lotes y vencimientos</h1>
+              <p>Lotes, vencimientos, mermas y orden de salida.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Registrar merma</button
+              ><button class="btn primary">Nuevo lote</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                Las tarjetas tipo semáforo destacan vencimientos y el panel FEFO explica qué lote se
+                descontará antes de vender.
+              </p>
+              <div class="variants">
+                <span>Calendario de vencimientos</span><span>Merma guiada</span
+                ><span>Trazabilidad por lote</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric">
+              <span>LOTES ACTIVOS</span><b>86</b><small>Con stock disponible</small>
+            </article>
+            <article class="metric"><span>POR VENCER</span><b>14</b><small>Próximos 30 días</small></article>
+            <article class="metric">
+              <span>VENCIDOS</span><b>2</b><small>Bloqueados para venta</small>
+            </article>
+            <article class="metric">
+              <span>MERMA DEL MES</span><b>S/ 320</b><small>4 registros</small>
+            </article>
+          </section>
+          <section class="lot-grid">
+            <article class="lot warning">
+              <div class="lot-head">
+                <h3>L-2408</h3>
+                <span class="badge">FEFO</span>
+              </div>
+              <p>Leche evaporada</p>
+              <div class="expiry"><b>12 días</b><span>48 und.</span></div>
+            </article>
+            <article class="lot">
+              <div class="lot-head">
+                <h3>L-2411</h3>
+                <span class="badge">FEFO</span>
+              </div>
+              <p>Arroz costeño 5 kg</p>
+              <div class="expiry"><b>47 días</b><span>12 und.</span></div>
+            </article>
+            <article class="lot expired">
+              <div class="lot-head">
+                <h3>L-2398</h3>
+                <span class="badge">FEFO</span>
+              </div>
+              <p>Aceite vegetal 1 L</p>
+              <div class="expiry"><b>Vencido</b><span>6 und.</span></div>
+            </article>
+            <article class="lot">
+              <div class="lot-head">
+                <h3>L-2415</h3>
+                <span class="badge">FEFO</span>
+              </div>
+              <p>Atún filete 170 g</p>
+              <div class="expiry"><b>86 días</b><span>64 und.</span></div>
+            </article>
+            <article class="lot warning">
+              <div class="lot-head">
+                <h3>L-2402</h3>
+                <span class="badge">FEFO</span>
+              </div>
+              <p>Café molido 250 g</p>
+              <div class="expiry"><b>25 días</b><span>18 und.</span></div>
+            </article>
+            <article class="lot">
+              <div class="lot-head">
+                <h3>L-2418</h3>
+                <span class="badge">FEFO</span>
+              </div>
+              <p>Azúcar rubia 1 kg</p>
+              <div class="expiry"><b>120 días</b><span>40 und.</span></div>
+            </article>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Orden de salida FEFO</h2>
+                <p>Primero en vencer, primero en salir</p>
+              </div>
+            </div>
+            <div class="timeline">
+              <div class="event">
+                <b>1. L-2408 · Leche evaporada</b><small>Vence primero · 48 unidades</small>
+                <p>Se sugerirá automáticamente en la próxima venta.</p>
+              </div>
+              <div class="event">
+                <b>2. L-2411 · Arroz costeño</b><small>Vencimiento posterior · 12 unidades</small>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>

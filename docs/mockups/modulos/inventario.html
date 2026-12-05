@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inventario · Mockups Abarrotes POS</title>
+    <link rel="stylesheet" href="assets/modules.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="index.html"
+          ><span class="brand-mark">AB</span><span><b>Abarrotes</b><small>Mockups por módulo</small></span></a
+        ><span class="nav-label">Explorar</span>
+        <nav>
+          <a href="../index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-grid"></use></svg>Galería general</a
+          ><a href="index.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Todos los módulos</a
+          >
+        </nav>
+        <span class="nav-label">Operación</span>
+        <nav>
+          <a class="" href="pos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cart"></use></svg>Punto de venta</a
+          ><a class="active" href="inventario.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-box"></use></svg>Inventario</a
+          ><a class="" href="compras.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-truck"></use></svg>Compras</a
+          ><a class="" href="ventas.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-receipt"></use></svg>Ventas</a
+          ><a class="" href="caja.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-cash"></use></svg>Caja y turnos</a
+          >
+        </nav>
+        <span class="nav-label">Catálogo</span>
+        <nav>
+          <a class="" href="productos.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-tag"></use></svg>Productos</a
+          ><a class="" href="lotes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-layers"></use></svg>Lotes</a
+          ><a class="" href="transferencias.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-transfer"></use></svg>Transferencias</a
+          ><a class="" href="proveedores.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-building"></use></svg>Proveedores</a
+          ><a class="" href="precios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-card"></use></svg>Precios</a
+          >
+        </nav>
+        <span class="nav-label">Análisis</span>
+        <nav>
+          <a class="" href="reportes.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-chart"></use></svg>Reportes</a
+          >
+        </nav>
+        <span class="nav-label">Administración</span>
+        <nav>
+          <a class="" href="usuarios.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-users"></use></svg>Usuarios</a
+          ><a class="" href="roles.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-shield"></use></svg>Roles y permisos</a
+          ><a class="" href="configuracion.html"
+            ><svg class="icon"><use href="assets/icons.svg#i-settings"></use></svg>Configuración</a
+          >
+        </nav>
+        <div class="side-footer">
+          <small>PALETA ACTIVA</small><b>Azul · Celeste · Blanco</b><span>Datos ficticios</span>
+        </div>
+      </aside>
+      <button class="backdrop" aria-label="Cerrar menú"></button>
+      <div class="main">
+        <header class="topbar">
+          <button class="menu" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="icon"><use href="assets/icons.svg#i-menu"></use></svg>
+          </button>
+          <label class="search"
+            ><svg class="icon"><use href="assets/icons.svg#i-search"></use></svg
+            ><input placeholder="Buscar en inventario…"
+          /></label>
+          <div class="top-actions">
+            <a class="back" href="index.html">← Todos los módulos</a
+            ><select class="branch">
+              <option>Sucursal Principal</option></select
+            ><span class="avatar">MT</span>
+          </div>
+        </header>
+        <main class="content">
+          <section class="page-head">
+            <div>
+              <span class="eyebrow">CONTROL DE STOCK</span>
+              <h1>Inventario</h1>
+              <p>Existencias por almacén con kardex contextual y alertas de reposición.</p>
+            </div>
+            <div class="actions">
+              <button class="btn secondary">Exportar</button
+              ><button class="btn primary">Ajustar stock</button>
+            </div>
+          </section>
+          <aside class="suggestion">
+            <svg class="icon"><use href="assets/icons.svg#i-i-alert"></use></svg>
+            <div>
+              <b>Sugerencia de diseño para este módulo</b>
+              <p>
+                Combina filtros compactos, tabla de existencias y un panel lateral de kardex. El estado se
+                entiende por texto e iconografía, no solo por color.
+              </p>
+              <div class="variants">
+                <span>Mapa por almacén</span><span>Kardex lateral</span><span>Modo conteo</span>
+              </div>
+            </div>
+          </aside>
+          <section class="metrics">
+            <article class="metric">
+              <span>STOCK VALORIZADO</span><b>S/ 48,290</b><small>3 almacenes</small>
+            </article>
+            <article class="metric"><span>PRODUCTOS</span><b>248</b><small>Activos</small></article>
+            <article class="metric">
+              <span>BAJO STOCK</span><b>12</b><small>Requieren reposición</small>
+            </article>
+            <article class="metric"><span>SIN STOCK</span><b>3</b><small>Atención inmediata</small></article>
+          </section>
+          <div class="filters">
+            <input value="Buscar por nombre, SKU o código de barras…" /><select>
+              <option>Todos los almacenes</option></select
+            ><select>
+              <option>Todos los estados</option>
+            </select>
+          </div>
+          <section class="grid-2">
+            <div>
+              <section class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2>Existencias por almacén</h2>
+                    <p>Filtros y detalle sin perder el contexto</p>
+                  </div>
+                  <a class="link" href="#">Exportar</a>
+                </div>
+                <div class="table-wrap">
+                  <table class="wide">
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Almacén</th>
+                        <th>Stock</th>
+                        <th>Mínimo</th>
+                        <th>Estado</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><b>Arroz costeño 5 kg</b><small>SKU A-001</small></td>
+                        <td>Principal</td>
+                        <td>4 und.</td>
+                        <td>10 und.</td>
+                        <td><span class="badge warn">Bajo stock</span></td>
+                        <td><a class="link" href="#">Kardex</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Aceite vegetal 1 L</b><small>SKU A-014</small></td>
+                        <td>Mostrador</td>
+                        <td>0 und.</td>
+                        <td>8 und.</td>
+                        <td><span class="badge danger">Sin stock</span></td>
+                        <td><a class="link" href="#">Kardex</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Leche evaporada</b><small>SKU L-220</small></td>
+                        <td>Principal</td>
+                        <td>126 und.</td>
+                        <td>48 und.</td>
+                        <td><span class="badge ok">Disponible</span></td>
+                        <td><a class="link" href="#">Kardex</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Atún filete 170 g</b><small>SKU A-087</small></td>
+                        <td>Principal</td>
+                        <td>64 und.</td>
+                        <td>24 und.</td>
+                        <td><span class="badge ok">Disponible</span></td>
+                        <td><a class="link" href="#">Kardex</a></td>
+                      </tr>
+                      <tr>
+                        <td><b>Café molido 250 g</b><small>SKU C-031</small></td>
+                        <td>Secundario</td>
+                        <td>18 und.</td>
+                        <td>12 und.</td>
+                        <td><span class="badge ok">Disponible</span></td>
+                        <td><a class="link" href="#">Kardex</a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Kardex reciente</h2>
+                  <p>Movimientos del producto seleccionado</p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div class="event">
+                  <b>Ingreso por compra C-00218</b><small>Hoy · 09:40 · Almacén principal</small>
+                  <p>+24 unidades de leche evaporada</p>
+                </div>
+                <div class="event">
+                  <b>Salida por venta B001-00428</b><small>Hoy · 10:42 · FEFO aplicado</small>
+                  <p>−2 unidades de arroz costeño</p>
+                </div>
+                <div class="event">
+                  <b>Transferencia TR-00041</b><small>Ayer · 17:20</small>
+                  <p>8 unidades hacia almacén mostrador</p>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="assets/modules.js"></script>
+  </body>
+</html>
